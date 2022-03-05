@@ -10,13 +10,10 @@ class Example(unittest.TestCase):
     def setUp(self):
         self.driver = webdriver.Remote(
             command_executor='http://127.0.0.1:4444/wd/hub',
-            desired_capabilities={
-                'browserName': 'firefox',
-                'javascriptEnabled': True
-            }
+            options=webdriver.ChromeOptions()
         )
 
-        self.driver.get('http://softwaretester.info/')
+        self.driver.get('https://www.google.com')
 
     def test_something(self):
         dt_format = '%Y%m%d_%H%M%S'
