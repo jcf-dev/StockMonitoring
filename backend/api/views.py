@@ -26,7 +26,7 @@ from .serializers import (
 
 
 def home(request):
-    return redirect('api/openapi/')
+    return redirect('api/')
 
 
 class ProductLinksViewSet(viewsets.ModelViewSet):
