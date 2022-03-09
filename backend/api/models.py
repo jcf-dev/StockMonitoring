@@ -1,6 +1,10 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth import get_user_model
+from django.dispatch import receiver
+from django.db.models.signals import post_save
+# from .tasks import save_link_preview, test_add
+from core import celery_app
 
 User = get_user_model()
 
@@ -15,6 +19,7 @@ class ProductLinks(models.Model):
     link = models.URLField(_('Link'))
     remarks = models.TextField(_('Remarks'), null=True, blank=True)
     owner_id = models.ForeignKey(User, on_delete=models.CASCADE, verbose_name=_('Owner ID'))
+    preview = models.ImageField(_('Preview'), upload_to='previews/', null=True, blank=True)
     is_active = models.BooleanField(_('Is Active'), default=True)
     created_at = models.DateTimeField(_('Created At'), auto_now_add=True)
     updated_at = models.DateTimeField(_('Updated At'), auto_now=True)
@@ -30,11 +35,10 @@ class ProductLinks(models.Model):
         return self.domain
 
 
-class ProductLinkPreview(models.Model):
-    product_id = models.OneToOneField(ProductLinks, on_delete=models.CASCADE, verbose_name=_('Product ID'))
-    preview = models.ImageField(_('Preview'), upload_to='previews/', null=True, blank=True)
-
-    objects = models.Manager()
+@receiver(post_save, sender=ProductLinks)
+def take_preview(sender, instance, created, **kwargs):
+    if created:
+        celery_app.send_task('save_link_preview', (instance.pk, instance.link, instance.domain,))
 
 
 class ScrapeSchedule(models.Model):
@@ -48,10 +52,8 @@ class ScrapeSchedule(models.Model):
     ]
 
     freq = models.CharField(_('Frequency'), choices=freq_choices, max_length=150)
-    date_start = models.DateField(_('Date Start'))
-    date_end = models.DateField(_('Date End'))
-    time_start = models.TimeField(_('Time Start'))
-    time_end = models.TimeField(_('Time End'))
+    datetime_start = models.DateTimeField(_('Datetime Start'))
+    datetime_end = models.DateTimeField(_('Datetime End'))
     sunday = models.BooleanField(_('Sunday'), default=False)
     monday = models.BooleanField(_('Monday'), default=False)
     tuesday = models.BooleanField(_('Tuesday'), default=False)

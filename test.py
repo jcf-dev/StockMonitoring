@@ -12,7 +12,7 @@ class Example(unittest.TestCase):
             command_executor='http://127.0.0.1:4444/wd/hub',
             options=webdriver.ChromeOptions()
         )
-
+        self.driver.set_window_size(1920, 1080)
         self.driver.get('https://www.google.com')
 
     def test_something(self):
@@ -26,6 +26,7 @@ class Example(unittest.TestCase):
 
         picture = img_folder + cdt + '.png'
         self.driver.save_screenshot(picture)
+        self.driver.close()
 
     def tearDown(self):
         self.driver.quit()

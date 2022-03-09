@@ -4,7 +4,6 @@ from rest_framework import serializers
 
 from .models import(
     ProductLinks,
-    ProductLinkPreview,
     ScrapeSchedule,
     ScrapeLog,
     PriceCurrency,
@@ -25,23 +24,8 @@ class ProductLinksSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = ProductLinks
         fields = ['url', 'domain', 'title', 'link', 'remarks',
-                  'owner_id', 'is_active', 'created_at', 'updated_at']
-        read_only_fields = ('created_at', 'updated_at')
-
-
-class ProductLinkPreviewSerializer(serializers.HyperlinkedModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="api:productlinkpreview-detail"
-    )
-    product_id = serializers.HyperlinkedRelatedField(
-        view_name='api:productlinks-detail',
-        many=False,
-        queryset=ProductLinks.objects.all()
-    )
-
-    class Meta:
-        model = ProductLinkPreview
-        fields = ['url', 'product_id', 'preview']
+                  'owner_id', 'preview', 'is_active', 'created_at', 'updated_at']
+        read_only_fields = ('preview', 'created_at', 'updated_at')
 
 
 class ScrapeScheduleSerializer(serializers.HyperlinkedModelSerializer):
@@ -52,10 +36,8 @@ class ScrapeScheduleSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = ScrapeSchedule
         fields = [
-            'url', 'freq', 'date_start', 'date_end',
-            'time_start', 'time_end', 'sunday', 'monday',
-            'tuesday', 'wednesday', 'thursday', 'friday',
-            'saturday'
+            'url', 'freq', 'datetime_start', 'datetime_end',
+            'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'
         ]
 
 

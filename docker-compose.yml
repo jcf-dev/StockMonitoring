@@ -1,16 +1,107 @@
 version: "3.8"
 
 services:
-    selenium-chrome-standalone:
-        image: selenium/standalone-chrome
-        container_name: selenium-chrome-standalone
+    db:
+        container_name: db
+        image: postgres:alpine
+        volumes:
+            - db_data:/var/lib/postgresql/data/
+        env_file:
+            - .env
+        networks:
+            - app-grid
+    pgadmin:
+        image: dpage/pgadmin4
+        container_name: pgadmin
+        environment:
+            - PGADMIN_DEFAULT_EMAIL=${PG_ADMIN_EMAIL}
+            - PGADMIN_DEFAULT_PASSWORD=${PG_ADMIN_PASS}
+        volumes:
+            - pgadmin_data:/var/lib/pgadmin
+        env_file:
+            - .env
+        ports:
+            - "1234:80"
+        depends_on:
+            - db
+        networks:
+            - app-grid
+    selenium:
+        image: selenium/standalone-chrome:98.0
+        container_name: selenium
         shm_size: 2gb
         ports:
-            -   "4444:4444"
-#        depends_on:
-#            - app
+            - "4444:4444"
+        networks:
+            - app-grid
+    api:
+        container_name: api
+        build:
+            context: .
+        working_dir: /src/backend/
+        shm_size: 2gb
+        command: ['gunicorn','--bind','0.0.0.0:8000','core.wsgi:application','--workers', '2']
+        env_file:
+            - .env
+        volumes:
+            - ./backend/:/src/backend
+            - ./files/static/:/src/files/static
+            - ./files/media/:/src/files/media
+            - ./files/logs/:/src/files/logs
+        ports:
+            - '8000:8000'
+        depends_on:
+            - db
+#            - selenium
+        networks:
+            - app-grid
+    redis:
+        container_name: redis
+        image: redis:6.2-alpine
+        networks:
+            - app-grid
+    celery:
+        container_name: celery
+        build:
+            context: .
+        working_dir: /src/backend/
+        command: ['celery','-A','core','worker','-l','INFO']
+        volumes:
+            - ./backend/:/src/backend
+            - ./files/static/:/src/files/static
+            - ./files/media/:/src/files/media
+            - ./files/logs/:/src/files/logs
+        env_file:
+            - .env
+        depends_on:
+            - api
+            - redis
+        networks:
+            - app-grid
+    flower:
+        container_name: flower
+        build:
+            context: .
+        working_dir: /src/backend/
+        command: ['celery','-A','core','flower','--port=5555']
+        volumes:
+            - ./backend/:/src/backend
+            - ./files/static/:/src/files/static
+            - ./files/media/:/src/files/media
+            - ./files/logs/:/src/files/logs
+        ports:
+            - '5556:5555'
+        env_file:
+            - .env
+        depends_on:
+            - api
+            - redis
+            - celery
         networks:
             - app-grid
 networks:
     app-grid:
         driver: bridge
+volumes:
+  db_data:
+  pgadmin_data:

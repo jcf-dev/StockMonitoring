@@ -5,7 +5,6 @@ from django.shortcuts import redirect
 from .permissions import IsSuperUser, IsOwner
 from .models import (
     ProductLinks,
-    ProductLinkPreview,
     ScrapeSchedule,
     ScrapeLog,
     PriceHistory,
@@ -15,7 +14,6 @@ from .models import (
 
 from .serializers import (
     ProductLinksSerializer,
-    ProductLinkPreviewSerializer,
     ScrapeScheduleSerializer,
     ScrapeLogSerializer,
     PriceHistorySerializer,
@@ -41,12 +39,6 @@ class ProductLinksViewSet(viewsets.ModelViewSet):
         if self.request.user.is_superuser:
             return ProductLinks.objects.all()
         return ProductLinks.objects.all().filter(owner_id=self.request.user)
-
-
-class ProductLinkPreviewViewSet(viewsets.ModelViewSet):
-    queryset = ProductLinkPreview.objects.all()
-    serializer_class = ProductLinkPreviewSerializer
-    permission_classes = [permissions.IsAuthenticated]
 
 
 class ScrapeScheduleViewSet(viewsets.ModelViewSet):

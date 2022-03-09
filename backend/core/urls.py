@@ -1,9 +1,9 @@
+import os
 from dj_rest_auth.registration.views import VerifyEmailView
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, re_path, path
-from django.utils.translation import gettext_lazy as _
 from drf_yasg import openapi
 from drf_yasg.views import get_schema_view
 from rest_framework import permissions
@@ -12,10 +12,10 @@ from api.views import home
 
 schema_view = get_schema_view(
     openapi.Info(
-        title=_("Web Based Stock Monitoring API"),
-        default_version='v1',
-        description=_("A software to monitor multiple online stores for product availability"),
-        contact=openapi.Contact(email="contact@jcf.digital"),
+        title=os.getenv('API_TITLE'),
+        default_version=os.getenv('API_VERSION'),
+        description=os.getenv('API_DESCRIPTION'),
+        contact=openapi.Contact(email=os.getenv('API_CONTACT')),
     ),
     public=True,
     permission_classes=(permissions.AllowAny,)

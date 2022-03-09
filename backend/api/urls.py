@@ -8,7 +8,6 @@ app_name = 'api'
 
 router = routers.DefaultRouter()
 router.register('product-links', views.ProductLinksViewSet)
-router.register('product-preview', views.ProductLinkPreviewViewSet)
 router.register('scrape-schedule', views.ScrapeScheduleViewSet)
 router.register('scrape-log', views.ScrapeLogViewSet)
 router.register('price-history', views.PriceHistoryViewSet)
