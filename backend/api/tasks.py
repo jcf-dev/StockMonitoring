@@ -4,35 +4,35 @@ import time
 
 from django.conf import settings
 from selenium import webdriver
-from selenium.common.exceptions import TimeoutException, WebDriverException
 
 from core import celery_app as app
 from .models import ProductLinks
-from .utils import get_unique_code
+from .utils import _get_unique_code
+
+logger = logging.getLogger(__name__)
 
 
-@app.task(name="save_link_preview")
-def save_link_preview(pk, link, domain):
-    try:
-        driver = webdriver.Remote(
-            command_executor=os.getenv('SELENIUM_LINK'),
-            options=webdriver.ChromeOptions()
-        )
-        driver.set_window_size(1920, 1080)
-        obj = ProductLinks.objects.get(pk=pk)
-        if not obj.preview:
-            img_folder = os.path.join(settings.MEDIA_ROOT, 'previews')
+@app.task(name="save_store_link_preview")
+def save_store_link_preview(pk, store_link, store_link_domain):
 
-            if not os.path.exists(img_folder):
-                os.mkdir(img_folder)
+    driver = webdriver.Remote(
+        command_executor=os.getenv('SELENIUM_LINK'),
+        options=webdriver.ChromeOptions()
+    )
+    driver.set_window_size(1920, 1080)
+    obj = ProductLinks.objects.get(pk=pk)
+    if not obj.store_link_preview:
+        img_folder = os.path.join(settings.MEDIA_ROOT, 'previews')
 
-            driver.get(link)
-            time.sleep(5)
-            file = f'{domain}-{get_unique_code()}.png'
-            filename = os.path.join(img_folder, file)
-            driver.save_screenshot(filename)
-            obj.preview = os.path.join('previews', file)
-            obj.save()
-        driver.quit()
-    except WebDriverException as e:
-        logging.error(e, exc_info=True)
+        if not os.path.exists(img_folder):
+            os.mkdir(img_folder)
+
+        driver.get(store_link)
+        time.sleep(5)
+        file = f'{store_link_domain}-{_get_unique_code()}.png'
+        filename = os.path.join(img_folder, file)
+        driver.save_screenshot(filename)
+        obj.store_link_preview = os.path.join('previews', file)
+        obj.save()
+    driver.close()
+    driver.quit()

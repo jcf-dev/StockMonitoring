@@ -112,17 +112,17 @@ LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
     'handlers': {
-        'file': {
+        'django_file': {
             'level': 'ERROR',
             'class': 'logging.handlers.TimedRotatingFileHandler',
-            'filename': os.path.join(ROOT_DIR, 'files', 'logs', 'debug.log'),
+            'filename': os.path.join(ROOT_DIR, 'files', 'logs', 'django-debug.log'),
             'when': 'D',
             'backupCount': '100',
         },
     },
     'loggers': {
         'django': {
-            'handlers': ['file'],
+            'handlers': ['django_file'],
             'level': 'ERROR',
             'propagate': True,
             'formatter': 'simple',

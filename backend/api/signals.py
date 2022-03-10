@@ -1,0 +1,68 @@
+import tldextract
+
+from datetime import datetime
+
+from django.db.models.signals import post_save, pre_save, post_delete
+from django.dispatch import receiver
+
+from core import celery_app
+from .utils import _delete_file
+from .models import (
+    ProductLinks,
+    ScrapeSchedule,
+    ScrapeLog
+)
+
+
+@receiver(pre_save, sender=ProductLinks)
+def extract_domain(sender, instance, **kwargs):
+    domain = tldextract.extract(instance.store_link)
+    instance.store_link_domain = domain.registered_domain
+    title = None
+    if not instance.amazon_title:
+        if instance.product_name:
+            title = instance.product_name
+            if instance.size:
+                title = f'{title}, {instance.size}'
+            if instance.color:
+                title = f'{title}, {instance.color}'
+            if instance.sku:
+                title = f'{title} ({instance.sku})'
+        instance.amazon_title = title
+    # else:
+    #     if instance.product_name:
+    #         title = instance.product_name
+    #         if instance.size:
+    #             title = f'{title}, {instance.size}'
+    #         if instance.color:
+    #             title = f'{title}, {instance.color}'
+    #         if instance.sku:
+    #             title = f'{title} ({instance.sku})'
+    #     if title != instance.amazon_title:
+    #         instance.amazon_title = title
+
+
+@receiver(pre_save, sender=ScrapeLog)
+def set_scrapelog_name(sender, instance, **kwargs):
+    if not instance.name:
+        instance.name = f'scrape-log-{datetime.strftime(datetime.utcnow(), "%d-%m-%Y-%H:%M")}'
+
+
+@receiver(post_save, sender=ScrapeSchedule)
+def set_scrape_schedule_name(sender, instance, created, **kwargs):
+    if created:
+        if not instance.name:
+            instance.name = f'Schedule-{instance.pk:05d}'
+            instance.save()
+
+
+@receiver(post_save, sender=ProductLinks)
+def take_preview(sender, instance, created, **kwargs):
+    if created:
+        celery_app.send_task('save_store_link_preview', (instance.pk, instance.store_link, instance.store_link_domain,))
+
+
+@receiver(post_delete, sender=ProductLinks)
+def delete_preview(sender, instance, **kwargs):
+    if instance.store_link_preview:
+        _delete_file(instance.store_link_preview.path)

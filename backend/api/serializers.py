@@ -1,4 +1,3 @@
-import requests
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
@@ -23,9 +22,10 @@ class ProductLinksSerializer(serializers.HyperlinkedModelSerializer):
 
     class Meta:
         model = ProductLinks
-        fields = ['url', 'domain', 'title', 'link', 'remarks',
-                  'owner_id', 'preview', 'is_active', 'created_at', 'updated_at']
-        read_only_fields = ('preview', 'created_at', 'updated_at')
+        fields = ['url', 'store_link', 'store_link_domain', 'store_link_preview',
+                  'amazon_title', 'amazon_link', 'product_name', 'size', 'color', 'sku',
+                  'remarks', 'owner_id', 'is_active', 'created_at', 'updated_at']
+        read_only_fields = ('store_link_domain', 'store_link_preview', 'created_at', 'updated_at')
 
 
 class ScrapeScheduleSerializer(serializers.HyperlinkedModelSerializer):
@@ -36,8 +36,9 @@ class ScrapeScheduleSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = ScrapeSchedule
         fields = [
-            'url', 'freq', 'datetime_start', 'datetime_end',
-            'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'
+            'url', 'name', 'every', 'freq', 'datetime_start', 'datetime_end',
+            'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday',
+            'saturday', 'is_onetime'
         ]
 
 
@@ -49,9 +50,9 @@ class ScrapeLogSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = ScrapeLog
         fields = [
-            'url', 'status', 'email_sent', 'timestamp'
+            'url', 'name', 'status', 'email_sent', 'timestamp'
         ]
-        read_only_fields = ('timestamp',)
+        read_only_fields = ('name', 'timestamp',)
 
 
 class PriceHistorySerializer(serializers.HyperlinkedModelSerializer):
@@ -95,26 +96,22 @@ class ProductHistorySerializer(serializers.HyperlinkedModelSerializer):
 
     product_id = serializers.HyperlinkedRelatedField(
         view_name='api:productlinks-detail',
-        many=True,
         queryset=ProductLinks.objects.all()
     )
 
     scrape_sched_id = serializers.HyperlinkedRelatedField(
         view_name='api:scrapeschedule-detail',
-        many=True,
         queryset=ScrapeSchedule.objects.all()
     )
 
     scrape_log_id = serializers.HyperlinkedRelatedField(
         view_name='api:scrapelog-detail',
-        many=True,
         queryset=ScrapeLog.objects.all()
     )
 
     price_history_id = serializers.HyperlinkedRelatedField(
         view_name='api:pricehistory-detail',
-        many=True,
-        queryset=ProductHistory.objects.all()
+        queryset=PriceHistory.objects.all()
     )
 
     class Meta:

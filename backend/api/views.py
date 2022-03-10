@@ -1,17 +1,18 @@
-from rest_framework import viewsets, permissions, generics
 from django.contrib.auth import get_user_model
 from django.shortcuts import redirect
+from rest_framework import viewsets, permissions
 
-from .permissions import IsSuperUser, IsOwner
 from .models import (
     ProductLinks,
     ScrapeSchedule,
     ScrapeLog,
     PriceHistory,
     PriceCurrency,
-    ProductHistory
+    ProductHistory,
 )
-
+from .permissions import (
+    IsSuperUser
+)
 from .serializers import (
     ProductLinksSerializer,
     ScrapeScheduleSerializer,
@@ -19,7 +20,7 @@ from .serializers import (
     PriceHistorySerializer,
     ProductHistorySerializer,
     PriceCurrencySerializer,
-    UserSerializer
+    UserSerializer,
 )
 
 

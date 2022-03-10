@@ -1,10 +1,7 @@
-from django.db import models
-from django.utils.translation import gettext_lazy as _
 from django.contrib.auth import get_user_model
-from django.dispatch import receiver
-from django.db.models.signals import post_save
-# from .tasks import save_link_preview, test_add
-from core import celery_app
+from django.db import models
+
+from django.utils.translation import gettext_lazy as _
 
 User = get_user_model()
 
@@ -14,12 +11,23 @@ class ProductLinks(models.Model):
         def get_queryset(self):
             return super().get_queryset().filter(is_active=True)
 
-    domain = models.CharField(_('Domain'), max_length=150)
-    title = models.TextField(_('Title'))
-    link = models.URLField(_('Link'))
+    store_link = models.URLField(_('Store Link'))
+    store_link_domain = models.CharField(_('Store Link Domain'), max_length=150, null=True, blank=True)
+    store_link_preview = models.ImageField(_('Store Link Preview'), upload_to='previews/', null=True, blank=True)
+    amazon_title = models.CharField(_('Amazon Title'), max_length=500, null=True, blank=True)
+    amazon_link = models.URLField(_('Amazon Link'), null=True, blank=True)
+    product_name = models.CharField(_('Product Name'), max_length=250)
+    size = models.CharField(_('Size'), max_length=50, null=True, blank=True)
+    color = models.CharField(_('Color'), max_length=50, null=True, blank=True)
+    sku = models.CharField(_('SKU'), max_length=20, null=True, blank=True)
     remarks = models.TextField(_('Remarks'), null=True, blank=True)
-    owner_id = models.ForeignKey(User, on_delete=models.CASCADE, verbose_name=_('Owner ID'))
-    preview = models.ImageField(_('Preview'), upload_to='previews/', null=True, blank=True)
+
+    owner_id = models.ForeignKey(
+        User, on_delete=models.RESTRICT,
+        verbose_name=_('Owner ID'),
+        related_name='productlinks_user'
+    )
+
     is_active = models.BooleanField(_('Is Active'), default=True)
     created_at = models.DateTimeField(_('Created At'), auto_now_add=True)
     updated_at = models.DateTimeField(_('Updated At'), auto_now=True)
@@ -32,25 +40,21 @@ class ProductLinks(models.Model):
         verbose_name_plural = _('Product Links')
 
     def __str__(self):
-        return self.domain
-
-
-@receiver(post_save, sender=ProductLinks)
-def take_preview(sender, instance, created, **kwargs):
-    if created:
-        celery_app.send_task('save_link_preview', (instance.pk, instance.link, instance.domain,))
+        return self.product_name
 
 
 class ScrapeSchedule(models.Model):
-
     freq_choices = [
-        ('hourly', _('Hourly')),
-        ('daily', _('Daily')),
-        ('weekly', _('Weekly')),
-        ('monthly', _('Monthly')),
-        ('yearly', _('Yearly')),
+        ('seconds', _('Seconds')),
+        ('minute', _('Minute')),
+        ('hour', _('Hour')),
+        ('day', _('Day')),
+        ('week', _('Week')),
+        ('month', _('Month')),
+        ('year', _('Year')),
     ]
-
+    name = models.CharField(_('Name'), max_length=150, null=True, blank=True)
+    every = models.IntegerField(_('Every'))
     freq = models.CharField(_('Frequency'), choices=freq_choices, max_length=150)
     datetime_start = models.DateTimeField(_('Datetime Start'))
     datetime_end = models.DateTimeField(_('Datetime End'))
@@ -61,43 +65,113 @@ class ScrapeSchedule(models.Model):
     thursday = models.BooleanField(_('Thursday'), default=False)
     friday = models.BooleanField(_('Friday'), default=False)
     saturday = models.BooleanField(_('Saturday'), default=False)
+    is_onetime = models.BooleanField(_('Is Onetime'), default=False)
 
     objects = models.Manager()
 
+    class Meta:
+        verbose_name = _('Scrape Schedule')
+        verbose_name_plural = _('Scrape Schedules')
+
+    def __str__(self):
+        return self.name
+
 
 class ScrapeLog(models.Model):
+    name = models.CharField(_('Name'), max_length=150, null=True, blank=True)
     status = models.CharField(_('Status'), max_length=150)
     email_sent = models.BooleanField(_('Email Sent'))
     timestamp = models.DateTimeField(_('Timestamp'), auto_now_add=True)
 
     objects = models.Manager()
 
-
-class PriceCurrency(models.Model):
-    currency = models.CharField(_('Currency'), max_length=3,
-                                help_text=_('Max 3 characters. Currency Abbreviation ex. USD, GDP, etc.'))
-    objects = models.Manager()
+    class Meta:
+        verbose_name = _('Scrape Log')
+        verbose_name_plural = _('Scrape Logs')
 
     def __str__(self):
-        return self.currency
+        return self.name
+
+
+class PriceCurrency(models.Model):
+    currency = models.CharField(
+        _('Currency'),
+        max_length=3,
+        help_text=_('Max 3 characters. Currency Abbreviation ex. USD, GDP, etc.')
+    )
+
+    objects = models.Manager()
+
+    class Meta:
+        verbose_name = _('Price Currency')
+        verbose_name_plural = _('Price Currencies')
+
+    def __str__(self):
+        return str(self.currency)
 
 
 class PriceHistory(models.Model):
-    currency_id = models.ForeignKey(PriceCurrency, on_delete=models.RESTRICT, verbose_name=_('Currency'))
+    currency_id = models.ForeignKey(
+        PriceCurrency,
+        on_delete=models.RESTRICT,
+        verbose_name=_('Currency'),
+        related_name='pricehistory_currency'
+    )
+
     price = models.FloatField(_('Price'))
     is_current = models.BooleanField(_('Is Current'))
     timestamp = models.DateTimeField(_('Timestamp'), auto_now_add=True)
 
     objects = models.Manager()
 
+    class Meta:
+        verbose_name = _('Price History')
+        verbose_name_plural = _('Price Histories')
+
+    def __str__(self):
+        return str(self.price)
+
 
 class ProductHistory(models.Model):
-    product_id = models.ForeignKey(ProductLinks, on_delete=models.CASCADE, verbose_name=_('Product ID'))
-    scrape_sched_id = models.ForeignKey(ScrapeSchedule, on_delete=models.SET_NULL,
-                                        null=True, blank=True, verbose_name=_('Scrape Schedule ID'))
-    scrape_log_id = models.ForeignKey(ScrapeLog, on_delete=models.SET_NULL,
-                                      null=True, blank=True, verbose_name=_('Scrape Log ID'))
-    price_history_id = models.ForeignKey(PriceHistory, on_delete=models.SET_NULL,
-                                         null=True, blank=True, verbose_name=_('Price History ID'))
+    product_id = models.ForeignKey(
+        ProductLinks,
+        on_delete=models.CASCADE,
+        verbose_name=_('Product ID'),
+        related_name='producthistory_productlink'
+    )
+
+    scrape_sched_id = models.ForeignKey(
+        ScrapeSchedule,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name=_('Scrape Schedule ID'),
+        related_name='producthistory_scrapesched'
+    )
+
+    scrape_log_id = models.ForeignKey(
+        ScrapeLog,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name=_('Scrape Log ID'),
+        related_name='producthistory_scrapelog'
+    )
+
+    price_history_id = models.ForeignKey(
+        PriceHistory,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name=_('Price History ID'),
+        related_name='producthistory_pricehistory'
+    )
 
     objects = models.Manager()
+
+    class Meta:
+        verbose_name = _('Product History')
+        verbose_name_plural = _('Product Histories')
+
+    def __str__(self):
+        return str(self.product_id)
