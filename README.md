@@ -7,25 +7,31 @@ Step 2: Build the Docker containers (you will need Docker & Docker Compose insta
 docker-compose up -d --build
 ```
 
-Step 3: Migrate the Django database using this command:
+Step 2: Update Django database migration scripts using this command:
+
+```
+docker-compose exec api python3 manage.py makemigrations
+```
+
+Step 4: Migrate the Django database using this command:
 
 ```
 docker-compose exec api python3 manage.py migrate 
 ```
 
-Step 4: Collect Django Static files using this command:
+Step 6: Collect Django Static files using this command:
 
 ```
 docker-compose exec api python3 manage.py collectstatic
 ```
 
-Step 5: Create a superuser:
+Step 7: Create a superuser:
 
 ```
 docker-compose exec api python3 manage.py createsuperuser
 ```
 
-Step 5: Visit these links: 
+Step 8: Visit these links: 
 
 - [http://127.0.0.1:8000](http://127.0.0.1:8000) - for the main Django App  
 - [http://127.0.0.1:8000/admin](http://127.0.0.1:8000/admin) - for the Django Admin App (use the credentials of the superuser you've create earlier)  
