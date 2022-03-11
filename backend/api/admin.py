@@ -16,14 +16,14 @@ from .models import (
 class ProductLinksAdmin(admin.ModelAdmin):
     list_display = (
         'id',
-        'store_link',
-        'amazon_link',
         'product_name',
-        'amazon_title',
         'size',
         'color',
         'sku',
         'remarks',
+        'store_link',
+        'amazon_link',
+        'amazon_title',
         'owner_id',
         'is_active',
         'created_at',

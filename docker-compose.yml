@@ -26,13 +26,24 @@ services:
             - db
         networks:
             - app-grid
-    selenium:
-        image: selenium/standalone-chrome:98.0
-        container_name: selenium
-        shm_size: 2gb
+    selenium-hub:
+        image: selenium/hub:4.1.2-20220217
+        container_name: selenium-hub
         ports:
             - "4444:4444"
-            - "7900:7900"
+        networks:
+            - app-grid
+    chrome:
+        image: selenium/node-chrome:4.1.2-20220217
+        container_name: selenium-chrome
+        shm_size: 2gb
+        depends_on:
+            - selenium-hub
+        environment:
+            - SE_EVENT_BUS_HOST=selenium-hub
+            - SE_EVENT_BUS_PUBLISH_PORT=4442
+            - SE_EVENT_BUS_SUBSCRIBE_PORT=4443
+            - SE_NODE_MAX_SESSIONS=5
         networks:
             - app-grid
     api:
@@ -53,7 +64,7 @@ services:
             - '8000:8000'
         depends_on:
             - db
-#            - selenium
+            - selenium-hub
         networks:
             - app-grid
     redis:
