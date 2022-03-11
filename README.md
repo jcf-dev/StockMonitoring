@@ -13,7 +13,13 @@ Step 3: Migrate the Django database using this command:
 docker-compose exec api python3 manage.py migrate 
 ```
 
-Step 4: Create a superuser:
+Step 4: Collect Django Static files using this command:
+
+```
+docker-compose exec api python3 manage.py collectstatic
+```
+
+Step 5: Create a superuser:
 
 ```
 docker-compose exec api python3 manage.py createsuperuser
