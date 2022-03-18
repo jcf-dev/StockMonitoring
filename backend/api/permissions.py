@@ -3,12 +3,9 @@ from rest_framework import permissions
 
 class IsSuperUser(permissions.BasePermission):
     def has_permission(self, request, view):
-        return request.user and request.user.is_superuser
+        return bool(request.user and request.user.is_superuser)
 
 
-class IsOwner(permissions.BasePermission):
+class IsAuthenticatedOwner(permissions.BasePermission):
     def has_permission(self, request, view):
-        return request.user
-
-    def has_object_permission(self, request, view, obj):
-        return obj.owner_id == request.user
+        return bool(request.user and request.user.is_authenticated)

@@ -38,3 +38,13 @@ Step 8: Visit these links:
 - [http://127.0.0.1:5556](http://127.0.0.1:5556) - to open [Flower](https://flower.readthedocs.io/en/latest/) a web based tool for monitoring and administrating Celery clusters.
 - [http://127.0.0.1:1234](http://127.0.0.1:1234) - to open PG admin
 - [http://127.0.0.1:4444](http://127.0.0.1:4444) - to open Selenium Hub
+
+---
+
+Note: To restart a container type this command:
+
+```
+docker-compose restart <container_name>
+```
+
+Ref: https://docs.docker.com/compose/reference/restart/

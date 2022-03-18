@@ -1,5 +1,4 @@
 from django.contrib import admin
-from django.apps import apps
 from django.utils.translation import gettext_lazy as _
 
 from .models import (
@@ -20,11 +19,12 @@ class ProductLinksAdmin(admin.ModelAdmin):
         'size',
         'color',
         'sku',
+        'store_link_domain',
         'remarks',
         'store_link',
         'amazon_link',
         'amazon_title',
-        'owner_id',
+        'owner',
         'is_active',
         'created_at',
         'updated_at',
@@ -36,6 +36,7 @@ class ProductLinksAdmin(admin.ModelAdmin):
     )
 
     readonly_fields = (
+        'store_link_domain',
         'created_at',
         'updated_at',
         'store_link_preview',
@@ -76,7 +77,7 @@ class ProductLinksAdmin(admin.ModelAdmin):
         (_('Other Details'), {
             'fields': (
                 'is_active',
-                'owner_id',
+                'owner',
                 'created_at',
                 'updated_at',
             )
@@ -184,6 +185,7 @@ class PriceCurrencyAdmin(admin.ModelAdmin):
     list_display = (
         'id',
         'currency',
+        'description'
     )
 
     search_fields = (
@@ -197,6 +199,7 @@ class PriceCurrencyAdmin(admin.ModelAdmin):
         (_('Currency Details'), {
             'fields': (
                 'currency',
+                'description'
             )
         }),
     )
@@ -206,7 +209,7 @@ class PriceCurrencyAdmin(admin.ModelAdmin):
 class PriceHistoryAdmin(admin.ModelAdmin):
     list_display = (
         'id',
-        'currency_id',
+        'currency',
         'price',
         'price',
         'is_current',
@@ -223,7 +226,7 @@ class PriceHistoryAdmin(admin.ModelAdmin):
 
     search_fields = (
         'id',
-        'currency_id__currency',
+        'currency__currency',
     )
 
     ordering = ('id',)
@@ -231,7 +234,7 @@ class PriceHistoryAdmin(admin.ModelAdmin):
     fieldsets = (
         (_('Price History Details'), {
             'fields': (
-                'currency_id',
+                'currency',
                 'price',
                 'is_current',
                 'timestamp',
@@ -244,10 +247,10 @@ class PriceHistoryAdmin(admin.ModelAdmin):
 class ProductHistoryAdmin(admin.ModelAdmin):
     list_display = (
         'id',
-        'product_id',
-        'scrape_sched_id',
-        'scrape_log_id',
-        'price_history_id',
+        'product',
+        'scrape_sched',
+        'scrape_log',
+        'price_history',
     )
 
     search_fields = (
@@ -259,10 +262,10 @@ class ProductHistoryAdmin(admin.ModelAdmin):
     fieldsets = (
         (_('Product History Details'), {
             'fields': (
-                'product_id',
-                'scrape_sched_id',
-                'scrape_log_id',
-                'price_history_id',
+                'product',
+                'scrape_sched',
+                'scrape_log',
+                'price_history',
             )
         }),
     )

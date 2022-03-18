@@ -1,31 +1,17 @@
 from django.contrib.auth import get_user_model
+from django.core.paginator import Paginator
 from rest_framework import serializers
 
-from .models import(
+from .models import (
     ProductLinks,
     ScrapeSchedule,
     ScrapeLog,
     PriceCurrency,
     PriceHistory,
-    ProductHistory
+    ProductHistory,
 )
 
-
-class ProductLinksSerializer(serializers.HyperlinkedModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="api:productlinks-detail"
-    )
-    owner_id = serializers.HyperlinkedRelatedField(
-        view_name='api:user-detail',
-        read_only=True
-    )
-
-    class Meta:
-        model = ProductLinks
-        fields = ['url', 'store_link', 'store_link_domain', 'store_link_preview',
-                  'amazon_title', 'amazon_link', 'product_name', 'size', 'color', 'sku',
-                  'remarks', 'owner_id', 'is_active', 'created_at', 'updated_at']
-        read_only_fields = ('store_link_domain', 'store_link_preview', 'created_at', 'updated_at')
+UserModel = get_user_model()
 
 
 class ScrapeScheduleSerializer(serializers.HyperlinkedModelSerializer):
@@ -58,7 +44,7 @@ class ScrapeLogSerializer(serializers.HyperlinkedModelSerializer):
 class PriceHistorySerializer(serializers.HyperlinkedModelSerializer):
     url = serializers.HyperlinkedIdentityField(view_name="api:pricehistory-detail")
 
-    currency_id = serializers.HyperlinkedRelatedField(
+    currency = serializers.HyperlinkedRelatedField(
         view_name='api:pricecurrency-detail',
         queryset=PriceCurrency.objects.all()
     )
@@ -66,7 +52,7 @@ class PriceHistorySerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = PriceHistory
         fields = [
-            'url', 'currency_id', 'price', 'is_current', 'timestamp'
+            'url', 'currency', 'price', 'is_current', 'timestamp'
         ]
         read_only_fields = ('timestamp',)
 
@@ -77,45 +63,97 @@ class PriceCurrencySerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = PriceCurrency
         fields = [
-            'url', 'currency'
+            'url', 'currency', 'description'
         ]
 
 
-class UserSerializer(serializers.HyperlinkedModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="api:user-detail")
+class SuperAdminUserSerializer(serializers.HyperlinkedModelSerializer):
+    url = serializers.HyperlinkedIdentityField(
+        view_name='api:user-detail'
+    )
 
     class Meta:
-        model = get_user_model()
+        model = UserModel
         fields = [
             'url', 'first_name', 'last_name', 'username', 'email', 'is_staff', 'is_superuser'
         ]
 
 
+class UserSerializer(serializers.HyperlinkedModelSerializer):
+    url = serializers.HyperlinkedIdentityField(
+        view_name='api:user-detail'
+    )
+
+    class Meta:
+        model = UserModel
+        fields = [
+            'url', 'first_name', 'last_name', 'username', 'email'
+        ]
+        read_only_fields = ('is_staff', 'is_superuser')
+
+
 class ProductHistorySerializer(serializers.HyperlinkedModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="api:producthistory-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="api:producthistory-detail"
+    )
 
-    product_id = serializers.HyperlinkedRelatedField(
+    product = serializers.HyperlinkedRelatedField(
         view_name='api:productlinks-detail',
-        queryset=ProductLinks.objects.all()
+        queryset=ProductLinks.objects.all(),
     )
 
-    scrape_sched_id = serializers.HyperlinkedRelatedField(
+    scrape_sched = serializers.HyperlinkedRelatedField(
         view_name='api:scrapeschedule-detail',
-        queryset=ScrapeSchedule.objects.all()
+        queryset=ScrapeSchedule.objects.all(),
+        required=False,
+        allow_null=True
     )
 
-    scrape_log_id = serializers.HyperlinkedRelatedField(
+    scrape_log = serializers.HyperlinkedRelatedField(
         view_name='api:scrapelog-detail',
-        queryset=ScrapeLog.objects.all()
+        queryset=ScrapeLog.objects.all(),
+        required=False,
+        allow_null=True
     )
 
-    price_history_id = serializers.HyperlinkedRelatedField(
+    price_history = serializers.HyperlinkedRelatedField(
         view_name='api:pricehistory-detail',
-        queryset=PriceHistory.objects.all()
+        queryset=PriceHistory.objects.all(),
+        required=False,
+        allow_null=True
     )
 
     class Meta:
         model = ProductHistory
         fields = [
-            'url', 'product_id', 'scrape_sched_id', 'scrape_log_id', 'price_history_id'
+            'url', 'product', 'scrape_sched', 'scrape_log', 'price_history',
         ]
+
+
+class ProductHistoryDetailSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = ProductHistory
+        fields = [
+            'id', 'product', 'scrape_sched', 'scrape_log', 'price_history',
+        ]
+
+
+class ProductLinksSerializer(serializers.ModelSerializer):
+
+    product_history = ProductHistoryDetailSerializer(
+        many=True,
+        read_only=True,
+        source='producthistory_productlink',
+    )
+
+    owner = UserSerializer(
+        read_only=True,
+    )
+
+    class Meta:
+        model = ProductLinks
+        fields = ['id', 'store_link', 'store_link_domain', 'store_link_preview',
+                  'amazon_title', 'amazon_link', 'product_name', 'size', 'color', 'sku',
+                  'remarks', 'is_active', 'created_at', 'updated_at', 'owner', 'product_history']
+        read_only_fields = ('store_link_domain', 'store_link_preview', 'owner', 'created_at', 'updated_at')

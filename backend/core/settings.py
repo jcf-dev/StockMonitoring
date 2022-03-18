@@ -36,9 +36,9 @@ INSTALLED_APPS = [
     'dj_rest_auth.registration',
     'corsheaders',
     'drf_yasg',
-    'api',
     'django_celery_beat',
-
+    'api',
+    'users',
 ]
 
 MIDDLEWARE = [
@@ -210,3 +210,5 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL')
 CELERY_RESULT_BACKEND = os.getenv('CELERY_RESULT_BACKEND')
+
+# AUTH_USER_MODEL = "users.APIUser"

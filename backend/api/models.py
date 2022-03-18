@@ -1,9 +1,11 @@
+import uuid
+
 from django.contrib.auth import get_user_model
 from django.db import models
 
 from django.utils.translation import gettext_lazy as _
 
-User = get_user_model()
+UserModel = get_user_model()
 
 
 class ProductLinks(models.Model):
@@ -22,8 +24,8 @@ class ProductLinks(models.Model):
     sku = models.CharField(_('SKU'), max_length=20, null=True, blank=True)
     remarks = models.TextField(_('Remarks'), null=True, blank=True)
 
-    owner_id = models.ForeignKey(
-        User, on_delete=models.RESTRICT,
+    owner = models.ForeignKey(
+        UserModel, on_delete=models.RESTRICT,
         verbose_name=_('Owner ID'),
         related_name='productlinks_user'
     )
@@ -53,6 +55,7 @@ class ScrapeSchedule(models.Model):
         ('month', _('Month')),
         ('year', _('Year')),
     ]
+
     name = models.CharField(_('Name'), max_length=150, null=True, blank=True)
     every = models.IntegerField(_('Every'))
     freq = models.CharField(_('Frequency'), choices=freq_choices, max_length=150)
@@ -78,8 +81,15 @@ class ScrapeSchedule(models.Model):
 
 
 class ScrapeLog(models.Model):
-    name = models.CharField(_('Name'), max_length=150, null=True, blank=True)
-    status = models.CharField(_('Status'), max_length=150)
+    status_choices = [
+        ('in_stock', _('In Stock')),
+        ('out_stock', _('Out of Stock')),
+        ('not_found', _('Not Found')),
+        ('fetch_error', _('Link Fetch Error')),
+    ]
+
+    name = models.UUIDField(_('Name'), max_length=150, null=True, blank=True, unique=True)
+    status = models.CharField(_('Status'), choices=status_choices, max_length=150)
     email_sent = models.BooleanField(_('Email Sent'))
     timestamp = models.DateTimeField(_('Timestamp'), auto_now_add=True)
 
@@ -90,7 +100,7 @@ class ScrapeLog(models.Model):
         verbose_name_plural = _('Scrape Logs')
 
     def __str__(self):
-        return self.name
+        return str(self.name)
 
 
 class PriceCurrency(models.Model):
@@ -98,6 +108,12 @@ class PriceCurrency(models.Model):
         _('Currency'),
         max_length=3,
         help_text=_('Max 3 characters. Currency Abbreviation ex. USD, GDP, etc.')
+    )
+    description = models.CharField(
+        _('Currency Description'),
+        max_length=150,
+        null=True,
+        blank=True
     )
 
     objects = models.Manager()
@@ -111,7 +127,7 @@ class PriceCurrency(models.Model):
 
 
 class PriceHistory(models.Model):
-    currency_id = models.ForeignKey(
+    currency = models.ForeignKey(
         PriceCurrency,
         on_delete=models.RESTRICT,
         verbose_name=_('Currency'),
@@ -133,14 +149,14 @@ class PriceHistory(models.Model):
 
 
 class ProductHistory(models.Model):
-    product_id = models.ForeignKey(
+    product = models.ForeignKey(
         ProductLinks,
         on_delete=models.CASCADE,
         verbose_name=_('Product ID'),
         related_name='producthistory_productlink'
     )
 
-    scrape_sched_id = models.ForeignKey(
+    scrape_sched = models.ForeignKey(
         ScrapeSchedule,
         on_delete=models.SET_NULL,
         null=True,
@@ -149,7 +165,7 @@ class ProductHistory(models.Model):
         related_name='producthistory_scrapesched'
     )
 
-    scrape_log_id = models.ForeignKey(
+    scrape_log = models.ForeignKey(
         ScrapeLog,
         on_delete=models.SET_NULL,
         null=True,
@@ -158,7 +174,7 @@ class ProductHistory(models.Model):
         related_name='producthistory_scrapelog'
     )
 
-    price_history_id = models.ForeignKey(
+    price_history = models.ForeignKey(
         PriceHistory,
         on_delete=models.SET_NULL,
         null=True,

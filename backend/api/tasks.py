@@ -1,12 +1,12 @@
 import logging
 import os
-import time
+import uuid
 
 from django.conf import settings
 
 from core import celery_app as app
 from .models import ProductLinks
-from .utils import _get_unique_code, _get_webdriver
+from .utils import _get_webdriver, _delete_file
 
 logger = logging.getLogger(__name__)
 
@@ -16,18 +16,25 @@ def save_store_link_preview(pk, store_link, store_link_domain):
 
     driver = _get_webdriver()
     obj = ProductLinks.objects.get(pk=pk)
-    if not obj.store_link_preview:
-        img_folder = os.path.join(settings.MEDIA_ROOT, 'previews')
 
-        if not os.path.exists(img_folder):
-            os.mkdir(img_folder)
+    if obj.store_link_preview:
+        _delete_file(obj.store_link_preview.path)
 
-        driver.get(store_link)
-        time.sleep(5)
-        file = f'{store_link_domain}-{_get_unique_code()}.png'
-        filename = os.path.join(img_folder, file)
-        driver.save_screenshot(filename)
-        obj.store_link_preview = os.path.join('previews', file)
-        obj.save()
+    img_full_path = os.path.join(settings.MEDIA_ROOT, 'previews', store_link_domain)
+    img_rel_path = os.path.join('previews', store_link_domain)
+
+    if not os.path.exists(img_full_path):
+        os.mkdir(img_full_path)
+
+    driver.get(store_link)
+    driver.implicitly_wait(5)
+
+    file = f'{uuid.uuid4()}.png'
+    filename = os.path.join(img_full_path, file)
+    driver.save_screenshot(filename)
+
+    obj.store_link_preview = os.path.join(img_rel_path, file)
+    obj.save()
+
     driver.close()
     driver.quit()
