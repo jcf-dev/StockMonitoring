@@ -25,15 +25,15 @@ urlpatterns = [
     # re_path(r'^api/openapi(?P<format>\.json|\.yaml)$', schema_view.without_ui(cache_timeout=0), name='schema-json'),
     # path('api/openapi/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path('admin/', admin.site.urls),
-    path('api/', include('api.urls')),
-    path('api/auth/', include('dj_rest_auth.urls')),
-    path('api/auth/register/', include('dj_rest_auth.registration.urls')),
-    path('api/auth/register/account-confirm-email/', VerifyEmailView.as_view(),
+    path('api/v1/', include('api.urls')),
+    path('api/v1/auth/', include('dj_rest_auth.urls')),
+    path('api/v1/auth/register/', include('dj_rest_auth.registration.urls')),
+    path('api/v1/auth/register/account-confirm-email/', VerifyEmailView.as_view(),
          name='account_email_verification_sent'),
     path('', home),
 
 ]
 
-
-urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

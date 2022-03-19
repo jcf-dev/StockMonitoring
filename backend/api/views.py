@@ -30,7 +30,7 @@ UserModel = get_user_model()
 
 
 def home(request):
-    return redirect('api/')
+    return redirect('api/v1/')
 
 
 class ProductLinksViewSet(viewsets.ModelViewSet):
@@ -39,12 +39,12 @@ class ProductLinksViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def perform_create(self, serializer):
-        serializer.save(owner_id=self.request.user)
+        serializer.save(owner=self.request.user)
 
     def get_queryset(self, *args, **kwargs):
         if self.request.user.is_superuser:
             return ProductLinks.objects.all()
-        return ProductLinks.objects.all().filter(owner_id=self.request.user)
+        return ProductLinks.objects.all().filter(owner=self.request.user)
 
 
 class ScrapeScheduleViewSet(viewsets.ModelViewSet):

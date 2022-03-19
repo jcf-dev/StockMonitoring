@@ -1,5 +1,4 @@
 import uuid
-from datetime import datetime
 
 import tldextract
 from django.db.models.signals import post_save, pre_save, post_delete
@@ -45,7 +44,6 @@ def extract_domain(sender, instance, **kwargs):
 @receiver(pre_save, sender=ScrapeLog)
 def set_scrapelog_name(sender, instance, **kwargs):
     if not instance.name:
-        # instance.name = f'scrape-log-{datetime.strftime(datetime.utcnow(), "%Y-%m-%d-%H:%M:%S")}'
         instance.name = uuid.uuid4()
 
 
