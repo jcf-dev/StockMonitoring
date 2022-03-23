@@ -147,3 +147,7 @@ cython_debug/
 
 **/*/static/*
 !**/*/static/.gitkeep
+
+# Log Files
+**/*/logs/*
+!**/*/logs/.gitkeep

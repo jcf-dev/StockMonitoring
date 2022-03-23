@@ -1,8 +1,11 @@
+
 import uuid
 
 import tldextract
 from django.db.models.signals import post_save, pre_save, post_delete
 from django.dispatch import receiver
+from django.conf import settings
+from django_celery_beat import models
 
 from core import celery_app
 from .models import (
@@ -55,10 +58,22 @@ def set_scrape_schedule_name(sender, instance, created, **kwargs):
             instance.save()
 
 
-@receiver(post_save, sender=ProductLinks)
-def take_preview(sender, instance, created, **kwargs):
+@receiver(post_save, sender=ScrapeSchedule)
+def set_celery_beat_sched_from_scrape_sched(sender, instance, created, **kwargs):
     if created:
-        celery_app.send_task('save_store_link_preview', (instance.pk, instance.store_link, instance.store_link_domain,))
+        pass
+
+
+@receiver(post_save, sender=ProductLinks)
+def get_screenshot_preview(sender, instance, created, **kwargs):
+    if created:
+        celery_app.send_task(
+            'get_storelink_screenshot_preview', (
+                instance.pk,
+                instance.store_link,
+                instance.store_link_domain,
+            )
+        )
 
 
 @receiver(post_delete, sender=ProductLinks)

@@ -14,10 +14,17 @@ def _delete_file(path: str):
         os.remove(path)
 
 
-def _get_webdriver(width: int = 1920, height: int = 1080):
-    driver = webdriver.Remote(
-        command_executor=os.getenv('SELENIUM_LINK'),
-        options=webdriver.ChromeOptions()
-    )
-    driver.set_window_size(width, height)
-    return driver
+def _get_webdriver(
+        width: int = 1920,
+        height: int = 1080,
+        selenium_link: str = os.getenv('SELENIUM_LINK', 'http://127.0.0.1:4444/wd/hub')
+):
+    try:
+        driver = webdriver.Remote(
+            command_executor=selenium_link,
+            options=webdriver.ChromeOptions(),
+        )
+        driver.set_window_size(width, height)
+        return driver
+    except Exception:  # noqa
+        return False

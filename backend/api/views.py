@@ -74,7 +74,7 @@ class PriceCurrencyViewSet(viewsets.ModelViewSet):
 class UserViewSet(viewsets.ModelViewSet):
     queryset = UserModel.objects.all()
     serializer_class = UserSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsSuperUser]
 
     def get_queryset(self, *args, **kwargs):
         if self.request.user.is_superuser:

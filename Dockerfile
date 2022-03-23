@@ -6,7 +6,6 @@ ENV PYTHONUNBUFFERED 1
 
 WORKDIR /src
 
-COPY Pipfile Pipfile
-COPY Pipfile.lock Pipfile.lock
+COPY requirements.txt requirements.txt
 RUN pip3 install --upgrade pip
-RUN pip3 install pipenv && pipenv install --system
+RUN pip3 install -r requirements.txt

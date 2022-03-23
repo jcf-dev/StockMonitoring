@@ -5,14 +5,16 @@ import uuid
 from django.conf import settings
 
 from core import celery_app as app
+from celery.utils.log import get_task_logger
 from .models import ProductLinks
 from .utils import _get_webdriver, _delete_file
+from .email import _send_email
 
-logger = logging.getLogger(__name__)
+logger = get_task_logger(__name__)
 
 
-@app.task(name="save_store_link_preview")
-def save_store_link_preview(pk, store_link, store_link_domain):
+@app.task(name="get_storelink_screenshot_preview")
+def get_storelink_screenshot_preview(pk, store_link, store_link_domain):
 
     driver = _get_webdriver()
     obj = ProductLinks.objects.get(pk=pk)
@@ -38,3 +40,9 @@ def save_store_link_preview(pk, store_link, store_link_domain):
 
     driver.close()
     driver.quit()
+
+
+@app.task(name="send_email")
+def send_email(email, **kwargs):
+    logger.info('Sent Test Email!')
+    return _send_email(email, **kwargs)

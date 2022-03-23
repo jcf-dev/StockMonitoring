@@ -4,6 +4,7 @@ services:
     db:
         container_name: db
         image: postgres:alpine
+        restart: always
         volumes:
             - db_data:/var/lib/postgresql/data/
         env_file:
@@ -13,6 +14,7 @@ services:
     pgadmin:
         image: dpage/pgadmin4
         container_name: pgadmin
+        restart: always
         volumes:
             - pgadmin_data:/var/lib/pgadmin
         env_file:
@@ -24,15 +26,17 @@ services:
         networks:
             - app-grid
     selenium-hub:
-        image: selenium/hub:4.1.2-20220217
+        image: selenium/hub:4.1.2-20220317
         container_name: selenium-hub
+        restart: always
         ports:
             - "4444:4444"
         networks:
             - app-grid
     selenium-chrome:
-        image: selenium/node-chrome:4.1.2-20220217
+        image: selenium/node-chrome:4.1.2-20220317
         container_name: selenium-chrome
+        restart: always
         shm_size: 2gb
         depends_on:
             - selenium-hub
@@ -45,6 +49,7 @@ services:
             - app-grid
     api:
         container_name: api
+        restart: always
         build:
             context: .
         working_dir: /src/backend/
@@ -57,6 +62,7 @@ services:
             - ./files/static/:/src/files/static
             - ./files/media/:/src/files/media
             - ./files/logs/:/src/files/logs
+            - ./files/templates/:/src/files/templates
         ports:
             - '8000:8000'
         depends_on:
@@ -66,11 +72,13 @@ services:
             - app-grid
     redis:
         container_name: redis
+        restart: always
         image: redis:6.2-alpine
         networks:
             - app-grid
-    celery:
-        container_name: celery
+    celery-worker:
+        container_name: celery-worker
+        restart: always
         build:
             context: .
         working_dir: /src/backend/
@@ -80,6 +88,7 @@ services:
             - ./files/static/:/src/files/static
             - ./files/media/:/src/files/media
             - ./files/logs/:/src/files/logs
+            - ./files/templates/:/src/files/templates
         env_file:
             - .env
         depends_on:
@@ -87,25 +96,51 @@ services:
             - redis
         networks:
             - app-grid
-    flower:
-        container_name: flower
+    celery-flower:
+        container_name: celery-flower
+        restart: always
         build:
             context: .
         working_dir: /src/backend/
-        command: ['celery','-A','core','flower','--port=5555']
+        command: ['celery','-A','core','flower','--port=5555', '-l','INFO']
         volumes:
             - ./backend/:/src/backend
             - ./files/static/:/src/files/static
             - ./files/media/:/src/files/media
             - ./files/logs/:/src/files/logs
+            - ./files/templates/:/src/files/templates
         ports:
-            - '5556:5555'
+            - '5555:5555'
         env_file:
             - .env
         depends_on:
             - api
             - redis
-            - celery
+            - celery-worker
+        networks:
+            - app-grid
+    celery-beat:
+        container_name: celery-beat
+        restart: always
+        build:
+            context: .
+        working_dir: /src/backend/
+        command: [
+            'celery','-A','core','beat','-l','INFO',
+            '--scheduler', 'django_celery_beat.schedulers:DatabaseScheduler'
+        ]
+        volumes:
+            - ./backend/:/src/backend
+            - ./files/static/:/src/files/static
+            - ./files/media/:/src/files/media
+            - ./files/logs/:/src/files/logs
+            - ./files/templates/:/src/files/templates
+        env_file:
+            - .env
+        depends_on:
+            - api
+            - redis
+            - celery-worker
         networks:
             - app-grid
 networks:

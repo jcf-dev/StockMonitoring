@@ -1,8 +1,8 @@
-import uuid
+import datetime
 
 from django.contrib.auth import get_user_model
 from django.db import models
-
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 UserModel = get_user_model()
@@ -47,6 +47,7 @@ class ProductLinks(models.Model):
 
 class ScrapeSchedule(models.Model):
     freq_choices = [
+        ('microseconds', _('Microseconds')),
         ('seconds', _('Seconds')),
         ('minute', _('Minute')),
         ('hour', _('Hour')),
@@ -59,8 +60,14 @@ class ScrapeSchedule(models.Model):
     name = models.CharField(_('Name'), max_length=150, null=True, blank=True)
     every = models.IntegerField(_('Every'))
     freq = models.CharField(_('Frequency'), choices=freq_choices, max_length=150)
-    datetime_start = models.DateTimeField(_('Datetime Start'))
-    datetime_end = models.DateTimeField(_('Datetime End'))
+    datetime_start = models.DateTimeField(
+        _('Datetime Start'),
+        default=timezone.now
+    )
+    datetime_end = models.DateTimeField(
+        _('Datetime End'),
+        default=datetime.datetime.strptime("12/31/9999 23:59:59", "%m/%d/%Y %H:%M:%S")
+    )
     sunday = models.BooleanField(_('Sunday'), default=False)
     monday = models.BooleanField(_('Monday'), default=False)
     tuesday = models.BooleanField(_('Tuesday'), default=False)
@@ -190,4 +197,4 @@ class ProductHistory(models.Model):
         verbose_name_plural = _('Product Histories')
 
     def __str__(self):
-        return str(self.product_id)
+        return str(self.product)
