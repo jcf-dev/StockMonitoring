@@ -1,9 +1,9 @@
-from api.scrapers import scrape_academy_com
+from api.scrapers import scrape_website
 
 
 def test_academy_com_product_available():
     link = 'https://www.academy.com/p/nike-mens-legend-20-short-sleeve-t-shirt?gmc_feed=t&sku=orange-medium-05-medium'
-    product = scrape_academy_com(link)
+    product = scrape_website(link)
     if product:
         assert product['product_name'] == "Nike Men's Legend 2.0 Short Sleeve T-shirt"
         assert product['currency'] == "$"
@@ -16,7 +16,7 @@ def test_academy_com_product_available():
 
 def test_academy_com_product_unavailable():
     link = 'https://www.academy.com/p/nike-mens-legend-20-short-sleeve-t-shirt?gmc_feed=t&sku=lt-fusion-red-black-large'
-    product = scrape_academy_com(link)
+    product = scrape_website(link)
     if product:
         assert product['product_name'] == "Nike Men's Legend 2.0 Short Sleeve T-shirt"
         assert product['currency'] == "$"

@@ -7,7 +7,6 @@ from .models import (
     ScrapeLog,
     PriceHistory,
     PriceCurrency,
-    ProductHistory,
 )
 
 
@@ -66,6 +65,7 @@ class ProductLinksAdmin(admin.ModelAdmin):
                 'size',
                 'color',
                 'sku',
+                'remarks'
             )
         }),
         (_('Amazon Details'), {
@@ -89,11 +89,11 @@ class ProductLinksAdmin(admin.ModelAdmin):
 class ScrapeScheduleAdmin(admin.ModelAdmin):
     list_display = (
         'id',
+        'product',
         'name',
         'every',
         'freq',
         'datetime_start',
-        'datetime_end',
         'sunday',
         'monday',
         'tuesday',
@@ -118,13 +118,17 @@ class ScrapeScheduleAdmin(admin.ModelAdmin):
     ordering = ('id',)
 
     fieldsets = (
+        (_('Product Details'), {
+            'fields': (
+                'product',
+            )
+        }),
         (_('Schedule Details'), {
             'fields': (
                 'name',
                 'every',
                 'freq',
                 'datetime_start',
-                'datetime_end',
                 'is_onetime',
             )
         }),
@@ -146,6 +150,7 @@ class ScrapeScheduleAdmin(admin.ModelAdmin):
 class ScrapeLogAdmin(admin.ModelAdmin):
     list_display = (
         'id',
+        'product',
         'name',
         'status',
         'email_sent',
@@ -170,6 +175,11 @@ class ScrapeLogAdmin(admin.ModelAdmin):
     ordering = ('id',)
 
     fieldsets = (
+        (_('Product Details'), {
+            'fields': (
+                'product',
+            )
+        }),
         (_('Log Details'), {
             'fields': (
                 'status',
@@ -209,6 +219,7 @@ class PriceCurrencyAdmin(admin.ModelAdmin):
 class PriceHistoryAdmin(admin.ModelAdmin):
     list_display = (
         'id',
+        'product',
         'currency',
         'price',
         'price',
@@ -232,40 +243,17 @@ class PriceHistoryAdmin(admin.ModelAdmin):
     ordering = ('id',)
 
     fieldsets = (
+        (_('Product Details'), {
+            'fields': (
+                'product',
+            )
+        }),
         (_('Price History Details'), {
             'fields': (
                 'currency',
                 'price',
                 'is_current',
                 'timestamp',
-            )
-        }),
-    )
-
-
-@admin.register(ProductHistory)
-class ProductHistoryAdmin(admin.ModelAdmin):
-    list_display = (
-        'id',
-        'product',
-        'scrape_sched',
-        'scrape_log',
-        'price_history',
-    )
-
-    search_fields = (
-        'id',
-    )
-
-    ordering = ('id',)
-
-    fieldsets = (
-        (_('Product History Details'), {
-            'fields': (
-                'product',
-                'scrape_sched',
-                'scrape_log',
-                'price_history',
             )
         }),
     )

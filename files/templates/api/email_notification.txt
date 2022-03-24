@@ -1,0 +1,12 @@
+Hello,
+
+Good news!
+
+The product "{{product|safe}}" is now back in stock!
+Product Link: {{product_link|safe}}
+Timestamp: {{timestamp|safe}}
+
+Please note that this is a system generated email message, please do not reply to this message.
+
+Thank you & Best Regards,
+WBSM Team

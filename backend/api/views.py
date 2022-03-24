@@ -9,7 +9,6 @@ from .models import (
     ScrapeLog,
     PriceHistory,
     PriceCurrency,
-    ProductHistory,
 )
 from .permissions import (
     IsSuperUser,
@@ -20,7 +19,6 @@ from .serializers import (
     ScrapeScheduleSerializer,
     ScrapeLogSerializer,
     PriceHistorySerializer,
-    ProductHistorySerializer,
     PriceCurrencySerializer,
     SuperAdminUserSerializer,
     UserSerializer
@@ -87,9 +85,3 @@ class UserViewSet(viewsets.ModelViewSet):
         return UserSerializer
 
     # http_method_names = ['get', 'head', 'put', 'delete']
-
-
-class ProductHistoryViewSet(viewsets.ModelViewSet):
-    queryset = ProductHistory.objects.all()
-    serializer_class = ProductHistorySerializer
-    permission_classes = [IsAuthenticated]

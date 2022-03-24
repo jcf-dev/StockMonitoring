@@ -68,7 +68,7 @@ def set_celery_beat_sched_from_scrape_sched(sender, instance, created, **kwargs)
 def get_screenshot_preview(sender, instance, created, **kwargs):
     if created:
         celery_app.send_task(
-            'get_storelink_screenshot_preview', (
+            'get_storelink_preview_task', (
                 instance.pk,
                 instance.store_link,
                 instance.store_link_domain,

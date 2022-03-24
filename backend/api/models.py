@@ -57,17 +57,17 @@ class ScrapeSchedule(models.Model):
         ('year', _('Year')),
     ]
 
+    product = models.ForeignKey(
+        ProductLinks,
+        on_delete=models.CASCADE,
+        verbose_name=_('Product'),
+        related_name='product_scrapesched'
+    )
+
     name = models.CharField(_('Name'), max_length=150, null=True, blank=True)
     every = models.IntegerField(_('Every'))
     freq = models.CharField(_('Frequency'), choices=freq_choices, max_length=150)
-    datetime_start = models.DateTimeField(
-        _('Datetime Start'),
-        default=timezone.now
-    )
-    datetime_end = models.DateTimeField(
-        _('Datetime End'),
-        default=datetime.datetime.strptime("12/31/9999 23:59:59", "%m/%d/%Y %H:%M:%S")
-    )
+    datetime_start = models.DateTimeField(_('Datetime Start'), default=timezone.now)
     sunday = models.BooleanField(_('Sunday'), default=False)
     monday = models.BooleanField(_('Monday'), default=False)
     tuesday = models.BooleanField(_('Tuesday'), default=False)
@@ -94,6 +94,13 @@ class ScrapeLog(models.Model):
         ('not_found', _('Not Found')),
         ('fetch_error', _('Link Fetch Error')),
     ]
+
+    product = models.ForeignKey(
+        ProductLinks,
+        on_delete=models.CASCADE,
+        verbose_name=_('Product'),
+        related_name='product_scrapelog'
+    )
 
     name = models.UUIDField(_('Name'), max_length=150, null=True, blank=True, unique=True)
     status = models.CharField(_('Status'), choices=status_choices, max_length=150)
@@ -141,6 +148,13 @@ class PriceHistory(models.Model):
         related_name='pricehistory_currency'
     )
 
+    product = models.ForeignKey(
+        ProductLinks,
+        on_delete=models.CASCADE,
+        verbose_name=_('Product'),
+        related_name='product_price'
+    )
+
     price = models.FloatField(_('Price'))
     is_current = models.BooleanField(_('Is Current'))
     timestamp = models.DateTimeField(_('Timestamp'), auto_now_add=True)
@@ -153,48 +167,3 @@ class PriceHistory(models.Model):
 
     def __str__(self):
         return str(self.price)
-
-
-class ProductHistory(models.Model):
-    product = models.ForeignKey(
-        ProductLinks,
-        on_delete=models.CASCADE,
-        verbose_name=_('Product ID'),
-        related_name='producthistory_productlink'
-    )
-
-    scrape_sched = models.ForeignKey(
-        ScrapeSchedule,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        verbose_name=_('Scrape Schedule ID'),
-        related_name='producthistory_scrapesched'
-    )
-
-    scrape_log = models.ForeignKey(
-        ScrapeLog,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        verbose_name=_('Scrape Log ID'),
-        related_name='producthistory_scrapelog'
-    )
-
-    price_history = models.ForeignKey(
-        PriceHistory,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        verbose_name=_('Price History ID'),
-        related_name='producthistory_pricehistory'
-    )
-
-    objects = models.Manager()
-
-    class Meta:
-        verbose_name = _('Product History')
-        verbose_name_plural = _('Product Histories')
-
-    def __str__(self):
-        return str(self.product)

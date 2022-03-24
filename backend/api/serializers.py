@@ -8,7 +8,6 @@ from .models import (
     ScrapeLog,
     PriceCurrency,
     PriceHistory,
-    ProductHistory,
 )
 
 UserModel = get_user_model()
@@ -19,12 +18,28 @@ class ScrapeScheduleSerializer(serializers.HyperlinkedModelSerializer):
         view_name="api:scrapeschedule-detail"
     )
 
+    product = serializers.HyperlinkedRelatedField(
+        view_name='api:productlinks-detail',
+        queryset=ProductLinks.objects.all()
+    )
+
     class Meta:
         model = ScrapeSchedule
         fields = [
-            'url', 'name', 'every', 'freq', 'datetime_start', 'datetime_end',
-            'sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday',
-            'saturday', 'is_onetime'
+            'url',
+            'product',
+            'name',
+            'every',
+            'freq',
+            'datetime_start',
+            'sunday',
+            'monday',
+            'tuesday',
+            'wednesday',
+            'thursday',
+            'friday',
+            'saturday',
+            'is_onetime'
         ]
 
 
@@ -33,10 +48,20 @@ class ScrapeLogSerializer(serializers.HyperlinkedModelSerializer):
         view_name="api:scrapelog-detail"
     )
 
+    product = serializers.HyperlinkedRelatedField(
+        view_name='api:productlinks-detail',
+        queryset=ProductLinks.objects.all()
+    )
+
     class Meta:
         model = ScrapeLog
         fields = [
-            'url', 'name', 'status', 'email_sent', 'timestamp'
+            'url',
+            'product',
+            'name',
+            'status',
+            'email_sent',
+            'timestamp'
         ]
         read_only_fields = ('name', 'timestamp',)
 
@@ -49,10 +74,20 @@ class PriceHistorySerializer(serializers.HyperlinkedModelSerializer):
         queryset=PriceCurrency.objects.all()
     )
 
+    product = serializers.HyperlinkedRelatedField(
+        view_name='api:productlinks-detail',
+        queryset=ProductLinks.objects.all()
+    )
+
     class Meta:
         model = PriceHistory
         fields = [
-            'url', 'currency', 'price', 'is_current', 'timestamp'
+            'url',
+            'product',
+            'currency',
+            'price',
+            'is_current',
+            'timestamp'
         ]
         read_only_fields = ('timestamp',)
 
@@ -63,7 +98,9 @@ class PriceCurrencySerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = PriceCurrency
         fields = [
-            'url', 'currency', 'description'
+            'url',
+            'currency',
+            'description'
         ]
 
 
@@ -75,7 +112,13 @@ class SuperAdminUserSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = UserModel
         fields = [
-            'url', 'first_name', 'last_name', 'username', 'email', 'is_staff', 'is_superuser'
+            'url',
+            'first_name',
+            'last_name',
+            'username',
+            'email',
+            'is_staff',
+            'is_superuser'
         ]
 
 
@@ -87,64 +130,32 @@ class UserSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = UserModel
         fields = [
-            'url', 'first_name', 'last_name', 'username', 'email'
+            'url',
+            'first_name',
+            'last_name',
+            'username',
+            'email'
         ]
         read_only_fields = ('is_staff', 'is_superuser')
 
 
-class ProductHistorySerializer(serializers.HyperlinkedModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="api:producthistory-detail"
-    )
-
-    product = serializers.HyperlinkedRelatedField(
-        view_name='api:productlinks-detail',
-        queryset=ProductLinks.objects.all(),
-    )
-
-    scrape_sched = serializers.HyperlinkedRelatedField(
-        view_name='api:scrapeschedule-detail',
-        queryset=ScrapeSchedule.objects.all(),
-        required=False,
-        allow_null=True
-    )
-
-    scrape_log = serializers.HyperlinkedRelatedField(
-        view_name='api:scrapelog-detail',
-        queryset=ScrapeLog.objects.all(),
-        required=False,
-        allow_null=True
-    )
-
-    price_history = serializers.HyperlinkedRelatedField(
-        view_name='api:pricehistory-detail',
-        queryset=PriceHistory.objects.all(),
-        required=False,
-        allow_null=True
-    )
-
-    class Meta:
-        model = ProductHistory
-        fields = [
-            'url', 'product', 'scrape_sched', 'scrape_log', 'price_history',
-        ]
-
-
-class ProductHistoryDetailSerializer(serializers.ModelSerializer):
-
-    class Meta:
-        model = ProductHistory
-        fields = [
-            'id', 'product', 'scrape_sched', 'scrape_log', 'price_history',
-        ]
-
-
 class ProductLinksSerializer(serializers.ModelSerializer):
-
-    product_history = ProductHistoryDetailSerializer(
+    scrape_sched = ScrapeScheduleSerializer(
         many=True,
         read_only=True,
-        source='producthistory_productlink',
+        source='product_scrapesched',
+    )
+
+    scrape_log = ScrapeLogSerializer(
+        many=True,
+        read_only=True,
+        source='product_scrapelog',
+    )
+
+    price_history = PriceHistorySerializer(
+        many=True,
+        read_only=True,
+        source='product_price',
     )
 
     owner = UserSerializer(
@@ -153,7 +164,32 @@ class ProductLinksSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ProductLinks
-        fields = ['id', 'store_link', 'store_link_domain', 'store_link_preview',
-                  'amazon_title', 'amazon_link', 'product_name', 'size', 'color', 'sku',
-                  'remarks', 'is_active', 'created_at', 'updated_at', 'owner', 'product_history']
-        read_only_fields = ('store_link_domain', 'store_link_preview', 'owner', 'created_at', 'updated_at')
+
+        fields = [
+            'id',
+            'store_link',
+            'store_link_domain',
+            'store_link_preview',
+            'amazon_title',
+            'amazon_link',
+            'product_name',
+            'size',
+            'color',
+            'sku',
+            'remarks',
+            'is_active',
+            'created_at',
+            'updated_at',
+            'owner',
+            'scrape_sched',
+            'scrape_log',
+            'price_history'
+        ]
+
+        read_only_fields = (
+            'store_link_domain',
+            'store_link_preview',
+            'owner',
+            'created_at',
+            'updated_at'
+        )

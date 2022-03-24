@@ -1,19 +1,14 @@
-from django.template import Context
 from django.template.loader import render_to_string
 from django.core.mail import EmailMessage
-from django.conf import settings
 
 
-def _send_email(email, **kwargs):
-    context = {
-        'email': email
-    }
+def _send_email(email_data, **kwargs):
 
-    email_subject = 'Test Email'
-    email_body = render_to_string('api/email_message.txt', context)
+    email_body = render_to_string(email_data['template'], email_data)
 
-    email = EmailMessage(
-        email_subject, email_body,
-        settings.DEFAULT_FROM_EMAIL, [email, ],
+    email_msg = EmailMessage(
+        subject=email_data['subject'],
+        body=email_body,
+        to=email_data['to_address'],
     )
-    return email.send(fail_silently=False)
+    return email_msg.send(fail_silently=False)

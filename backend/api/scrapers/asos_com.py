@@ -4,11 +4,12 @@ from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from ..utils import _get_webdriver
 
 
-def scrape_asos_com(link):
+# TODO: asos.com requires size to be supplied to determining if the product is on-stock
+def _scrape_asos_com(product_link, **kwargs):
     driver = _get_webdriver()
     if driver:
         try:
-            driver.get(link)
+            driver.get(product_link)
             driver.implicitly_wait(10)
         except TimeoutException:
             return False
@@ -41,10 +42,19 @@ def scrape_asos_com(link):
         except NoSuchElementException:
             sku = None
 
+        # Get Product Color
+        try:
+            color = driver.find_element(
+                by=By.XPATH,
+                value="//span[@class='product-colour']"
+            ).text
+        except NoSuchElementException:
+            color = None
+
         product_info = {
             'product_name': product_name,
             'size': None,
-            'color': None,
+            'color': color,
             'sku': sku,
             'currency': currency,
             'price': price[1:],

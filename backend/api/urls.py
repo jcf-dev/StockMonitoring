@@ -12,7 +12,6 @@ router.register('scrape-schedule', views.ScrapeScheduleViewSet)
 router.register('scrape-log', views.ScrapeLogViewSet)
 router.register('price-history', views.PriceHistoryViewSet)
 router.register('price-currency', views.PriceCurrencyViewSet)
-router.register('product-history', views.ProductHistoryViewSet)
 router.register('users', views.UserViewSet)
 
 urlpatterns = [

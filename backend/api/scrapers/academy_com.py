@@ -4,11 +4,11 @@ from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from ..utils import _get_webdriver
 
 
-def scrape_academy_com(link):
+def _scrape_academy_com(product_link, **kwargs):
     driver = _get_webdriver()
     if driver:
         try:
-            driver.get(link)
+            driver.get(product_link)
             driver.implicitly_wait(10)
         except TimeoutException:
             return False
@@ -16,8 +16,8 @@ def scrape_academy_com(link):
         # Get Product Name
         try:
             product_name = driver.find_element(
-                by=By.CSS_SELECTOR,
-                value="h1[data-auid='PDP_ProductName']>div.flex-wrap"
+                by=By.XPATH,
+                value="//*[@id='pdpContentWrapper']/section[2]/div[1]/h1"
             ).text
         except NoSuchElementException:
             product_name = 'Unknown'
@@ -45,7 +45,7 @@ def scrape_academy_com(link):
         try:
             color = driver.find_element(
                 by=By.XPATH,
-                value="//*[@id='pdpContentWrapper']/section[3]/header[2]/div/span[2]"
+                value="//*[@id='pdpContentWrapper']/section[4]/header/div/span[2]"
             ).text
         except NoSuchElementException:
             color = None
