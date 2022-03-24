@@ -1,4 +1,6 @@
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as ec
 from selenium.common.exceptions import NoSuchElementException, TimeoutException
 
 from ..utils import _get_webdriver
@@ -9,68 +11,101 @@ def _scrape_academy_com(product_link, **kwargs):
     if driver:
         try:
             driver.get(product_link)
-            driver.implicitly_wait(10)
+            driver.implicitly_wait(5)
         except TimeoutException:
             return False
 
+        wait = WebDriverWait(driver, timeout=1)
+
         # Get Product Name
         try:
-            product_name = driver.find_element(
-                by=By.XPATH,
-                value="//*[@id='pdpContentWrapper']/section[2]/div[1]/h1"
-            ).text
-        except NoSuchElementException:
+            product_name = wait.until(
+                ec.visibility_of_element_located(
+                    (
+                        By.XPATH,
+                        "//*[@id='pdpContentWrapper']/section[2]/div[1]/h1"
+                    )
+                )
+            )
+            product_name = product_name.text
+        except TimeoutException:
             product_name = 'Unknown'
 
         # Get Product Price & Currency
         try:
-            price = driver.find_element(
-                by=By.CSS_SELECTOR,
-                value="div[data-auid='PDP_ProductPrice']>div>span"
-            ).text
-        except NoSuchElementException:
+            price = wait.until(
+                ec.visibility_of_element_located(
+                    (
+                        By.CSS_SELECTOR,
+                        "div[data-auid='PDP_ProductPrice']>div>span"
+                    )
+                )
+            )
+            price = price.text
+        except TimeoutException:
             price = "$000"
         currency = price[0]
 
         # Get Product Size
         try:
-            size = driver.find_element(
-                by=By.XPATH,
-                value="//*[@id='pdpContentWrapper']/section[3]/header[1]/div/span[2]"
-            ).text
-        except NoSuchElementException:
+            size = wait.until(
+                ec.visibility_of_element_located(
+                    (
+                        By.XPATH,
+                        "//*[@id='pdpContentWrapper']/section[3]/header/div/span[2]"
+                    )
+                )
+            )
+            size = size.text
+        except TimeoutException:
             size = None
 
         # Get Product Color
         try:
-            color = driver.find_element(
-                by=By.XPATH,
-                value="//*[@id='pdpContentWrapper']/section[4]/header/div/span[2]"
-            ).text
-        except NoSuchElementException:
+            color = wait.until(
+                ec.visibility_of_element_located(
+                    (
+                        By.XPATH,
+                        "//*[@id='pdpContentWrapper']/section[4]/header/div/span[2]"
+                    )
+                )
+            )
+            color = color.text
+        except TimeoutException:
             color = None
 
         # Get Product SKU
         try:
-            sku = driver.find_element(
-                by=By.CSS_SELECTOR,
-                value="div[data-auid='sku-data']>span"
-            ).text
-        except NoSuchElementException:
+            sku = wait.until(
+                ec.visibility_of_element_located(
+                    (
+                        By.CSS_SELECTOR,
+                        "div[data-auid='sku-data']>span"
+                    )
+                )
+            )
+            sku = sku.text
+        except TimeoutException:
             sku = None
 
+        # Get Out of Stock Status, True if On Stock, otherwise False
         is_available = False
 
-        # Get Out of Stock Status, True if On Stock, otherwise False
         try:
-            elem = driver.find_element(
-                by=By.CSS_SELECTOR,
-                value="div[data-auid='PDP_DeliveryInfo_ShipToHome']"
+            elem = wait.until(
+                ec.visibility_of_element_located(
+                    (
+                        By.CSS_SELECTOR,
+                        "div[data-auid='sku-data']>span"
+                    )
+                )
             )
             elem.find_element(
                 by=By.XPATH,
                 value="//div[contains(text(),'Out Of Stock')]"
             )
+        except TimeoutException:
+            is_available = True
         except NoSuchElementException:
             is_available = True
 
