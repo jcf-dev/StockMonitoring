@@ -65,7 +65,7 @@ def scrape_website_task(product_pk):
                     'template': 'api/email_notification.txt',
                     'product': product.product_name,
                     'product_link': product.store_link,
-                    'timestamp': datetime.datetime.now(datetime.timezone.utc).strftime('%b, %d %Y - %I:%M %p %Z')
+                    'timestamp': datetime.datetime.now(datetime.timezone.utc).strftime('%B %d %Y - %I:%M %p %Z')
 
                 }
                 if _send_email(email_data):

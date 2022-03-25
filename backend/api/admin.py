@@ -19,15 +19,15 @@ class ProductLinksAdmin(admin.ModelAdmin):
         'color',
         'sku',
         'store_link_domain',
-        'remarks',
         'store_link',
-        'amazon_link',
-        'amazon_title',
         'owner',
         'is_active',
+        'store_link_preview',
+        'amazon_link',
+        'amazon_title',
+        'remarks',
         'created_at',
         'updated_at',
-        'store_link_preview',
     )
 
     list_filter = (

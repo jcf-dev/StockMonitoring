@@ -20,9 +20,14 @@ def _get_webdriver(
         selenium_link: str = os.getenv('SELENIUM_LINK', 'http://127.0.0.1:4444/wd/hub')
 ):
     try:
+        options = webdriver.ChromeOptions()
+        options.add_argument('--no-sandbox')
+        options.add_argument('--disable-blink-features=AutomationControlled')
+
         driver = webdriver.Remote(
             command_executor=selenium_link,
-            options=webdriver.ChromeOptions(),
+            options=options,
+
         )
         driver.set_window_size(width, height)
         return driver
