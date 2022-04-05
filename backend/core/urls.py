@@ -50,8 +50,6 @@ urlpatterns = [
         VerifyEmailView.as_view(),
         name='account_email_verification_sent'
     ),
-
-
 ]
 
 if settings.DEBUG:
