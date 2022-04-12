@@ -22,24 +22,18 @@ def _scrape_asos_com(product_link, **kwargs):
         try:
             product_name = wait.until(
                 ec.visibility_of_element_located(
-                    (
-                        By.XPATH,
-                        "//*[@id='aside-content']/div[1]/h1"
-                    )
+                    (By.XPATH, "//*[@id='aside-content']/div[1]/h1")
                 )
             )
             product_name = product_name.text
         except TimeoutException:
-            product_name = 'Unknown'
+            product_name = "Unknown"
 
         # Get Product Price
         try:
             price = wait.until(
                 ec.visibility_of_element_located(
-                    (
-                        By.XPATH,
-                        "//span[@class='current-price']"
-                    )
+                    (By.XPATH, "//span[@class='current-price']")
                 )
             )
             price = price.text
@@ -51,10 +45,7 @@ def _scrape_asos_com(product_link, **kwargs):
         try:
             color = wait.until(
                 ec.visibility_of_element_located(
-                    (
-                        By.XPATH,
-                        "//span[@class='product-colour']"
-                    )
+                    (By.XPATH, "//span[@class='product-colour']")
                 )
             )
             color = color.text
@@ -66,10 +57,7 @@ def _scrape_asos_com(product_link, **kwargs):
         try:
             sku = wait.until(
                 ec.visibility_of_element_located(
-                    (
-                        By.XPATH,
-                        "//*[@id='product-details-container']/div[2]/div[1]/p"
-                    )
+                    (By.XPATH, "//*[@id='product-details-container']/div[2]/div[1]/p")
                 )
             )
             sku = sku.text
@@ -77,13 +65,13 @@ def _scrape_asos_com(product_link, **kwargs):
             sku = None
 
         product_info = {
-            'product_name': product_name,
-            'size': None,
-            'color': color,
-            'sku': sku,
-            'currency': currency,
-            'price': price[1:],
-            'is_available': None
+            "product_name": product_name,
+            "size": None,
+            "color": color,
+            "sku": sku,
+            "currency": currency,
+            "price": price[1:],
+            "is_available": None,
         }
 
         driver.quit()

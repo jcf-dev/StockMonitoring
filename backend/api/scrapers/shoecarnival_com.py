@@ -22,18 +22,15 @@ def _scrape_shoecarnival_com(product_link, **kwargs):
         try:
             product_name = wait.until(
                 ec.visibility_of_element_located(
-                    (
-                        By.XPATH,
-                        "//*[@id='pdpMain']/div[2]/div[1]/h1"
-                    )
+                    (By.XPATH, "//*[@id='pdpMain']/div[2]/div[1]/h1")
                 )
             )
             product_name = product_name.text
         except TimeoutException:
-            product_name = 'Unknown'
+            product_name = "Unknown"
 
         product_info = {
-            'product_name': product_name,
+            "product_name": product_name,
             # 'size': None,
             # 'color': color,
             # 'sku': sku,

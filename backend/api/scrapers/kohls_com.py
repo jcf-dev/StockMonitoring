@@ -22,15 +22,12 @@ def _scrape_kohls_com(product_link, **kwargs):
         try:
             product_name = wait.until(
                 ec.visibility_of_element_located(
-                    (
-                        By.XPATH,
-                        "//h1[@class='product-title']"
-                    )
+                    (By.XPATH, "//h1[@class='product-title']")
                 )
             )
             product_name = product_name.text
         except TimeoutException:
-            product_name = 'Unknown'
+            product_name = "Unknown"
 
         # # Get Product Price
         # try:
@@ -77,7 +74,7 @@ def _scrape_kohls_com(product_link, **kwargs):
         #     sku = None
 
         product_info = {
-            'product_name': product_name,
+            "product_name": product_name,
             # 'size': None,
             # 'color': color,
             # 'sku': sku,

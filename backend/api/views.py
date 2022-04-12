@@ -10,10 +10,7 @@ from .models import (
     PriceHistory,
     PriceCurrency,
 )
-from .permissions import (
-    IsSuperUser,
-    IsAuthenticatedOwner
-)
+from .permissions import IsSuperUser, IsAuthenticatedOwner
 from .serializers import (
     ProductLinksSerializer,
     ScrapeScheduleSerializer,
@@ -21,14 +18,14 @@ from .serializers import (
     PriceHistorySerializer,
     PriceCurrencySerializer,
     SuperAdminUserSerializer,
-    UserSerializer
+    UserSerializer,
 )
 
 UserModel = get_user_model()
 
 
 def home(request):
-    return redirect('api/v1/')
+    return redirect("api/v1/")
 
 
 class ProductLinksViewSet(viewsets.ModelViewSet):

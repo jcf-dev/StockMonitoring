@@ -16,92 +16,305 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name='PriceCurrency',
+            name="PriceCurrency",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('currency', models.CharField(help_text='Max 3 characters. Currency Abbreviation ex. USD, GDP, etc.', max_length=3, verbose_name='Currency')),
-                ('description', models.CharField(blank=True, max_length=150, null=True, verbose_name='Currency Description')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "currency",
+                    models.CharField(
+                        help_text="Max 3 characters. Currency Abbreviation ex. USD, GDP, etc.",
+                        max_length=3,
+                        verbose_name="Currency",
+                    ),
+                ),
+                (
+                    "description",
+                    models.CharField(
+                        blank=True,
+                        max_length=150,
+                        null=True,
+                        verbose_name="Currency Description",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Price Currency',
-                'verbose_name_plural': 'Price Currencies',
+                "verbose_name": "Price Currency",
+                "verbose_name_plural": "Price Currencies",
             },
         ),
         migrations.CreateModel(
-            name='ProductLinks',
+            name="ProductLinks",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('store_link', models.URLField(verbose_name='Store Link')),
-                ('store_link_domain', models.CharField(blank=True, max_length=150, null=True, verbose_name='Store Link Domain')),
-                ('store_link_preview', models.ImageField(blank=True, null=True, upload_to='previews/', verbose_name='Store Link Preview')),
-                ('amazon_title', models.CharField(blank=True, max_length=500, null=True, verbose_name='Amazon Title')),
-                ('amazon_link', models.URLField(blank=True, null=True, verbose_name='Amazon Link')),
-                ('product_name', models.CharField(max_length=250, verbose_name='Product Name')),
-                ('size', models.CharField(blank=True, max_length=50, null=True, verbose_name='Size')),
-                ('color', models.CharField(blank=True, max_length=50, null=True, verbose_name='Color')),
-                ('sku', models.CharField(blank=True, max_length=20, null=True, verbose_name='SKU')),
-                ('remarks', models.TextField(blank=True, null=True, verbose_name='Remarks')),
-                ('is_active', models.BooleanField(default=True, verbose_name='Is Active')),
-                ('created_at', models.DateTimeField(auto_now_add=True, verbose_name='Created At')),
-                ('updated_at', models.DateTimeField(auto_now=True, verbose_name='Updated At')),
-                ('owner', models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name='productlinks_user', to=settings.AUTH_USER_MODEL, verbose_name='Owner ID')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("store_link", models.URLField(verbose_name="Store Link")),
+                (
+                    "store_link_domain",
+                    models.CharField(
+                        blank=True,
+                        max_length=150,
+                        null=True,
+                        verbose_name="Store Link Domain",
+                    ),
+                ),
+                (
+                    "store_link_preview",
+                    models.ImageField(
+                        blank=True,
+                        null=True,
+                        upload_to="previews/",
+                        verbose_name="Store Link Preview",
+                    ),
+                ),
+                (
+                    "amazon_title",
+                    models.CharField(
+                        blank=True,
+                        max_length=500,
+                        null=True,
+                        verbose_name="Amazon Title",
+                    ),
+                ),
+                (
+                    "amazon_link",
+                    models.URLField(blank=True, null=True, verbose_name="Amazon Link"),
+                ),
+                (
+                    "product_name",
+                    models.CharField(max_length=250, verbose_name="Product Name"),
+                ),
+                (
+                    "size",
+                    models.CharField(
+                        blank=True, max_length=50, null=True, verbose_name="Size"
+                    ),
+                ),
+                (
+                    "color",
+                    models.CharField(
+                        blank=True, max_length=50, null=True, verbose_name="Color"
+                    ),
+                ),
+                (
+                    "sku",
+                    models.CharField(
+                        blank=True, max_length=20, null=True, verbose_name="SKU"
+                    ),
+                ),
+                (
+                    "remarks",
+                    models.TextField(blank=True, null=True, verbose_name="Remarks"),
+                ),
+                (
+                    "is_active",
+                    models.BooleanField(default=True, verbose_name="Is Active"),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(auto_now_add=True, verbose_name="Created At"),
+                ),
+                (
+                    "updated_at",
+                    models.DateTimeField(auto_now=True, verbose_name="Updated At"),
+                ),
+                (
+                    "owner",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="productlinks_user",
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name="Owner ID",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Product Link',
-                'verbose_name_plural': 'Product Links',
+                "verbose_name": "Product Link",
+                "verbose_name_plural": "Product Links",
             },
         ),
         migrations.CreateModel(
-            name='ScrapeSchedule',
+            name="ScrapeSchedule",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(blank=True, max_length=150, null=True, verbose_name='Name')),
-                ('every', models.IntegerField(verbose_name='Every')),
-                ('freq', models.CharField(choices=[('microseconds', 'Microseconds'), ('seconds', 'Seconds'), ('minute', 'Minute'), ('hour', 'Hour'), ('day', 'Day'), ('week', 'Week'), ('month', 'Month'), ('year', 'Year')], max_length=150, verbose_name='Frequency')),
-                ('datetime_start', models.DateTimeField(default=django.utils.timezone.now, verbose_name='Datetime Start')),
-                ('sunday', models.BooleanField(default=False, verbose_name='Sunday')),
-                ('monday', models.BooleanField(default=False, verbose_name='Monday')),
-                ('tuesday', models.BooleanField(default=False, verbose_name='Tuesday')),
-                ('wednesday', models.BooleanField(default=False, verbose_name='Wednesday')),
-                ('thursday', models.BooleanField(default=False, verbose_name='Thursday')),
-                ('friday', models.BooleanField(default=False, verbose_name='Friday')),
-                ('saturday', models.BooleanField(default=False, verbose_name='Saturday')),
-                ('is_onetime', models.BooleanField(default=False, verbose_name='Is Onetime')),
-                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='product_scrapesched', to='api.productlinks', verbose_name='Product')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "name",
+                    models.CharField(
+                        blank=True, max_length=150, null=True, verbose_name="Name"
+                    ),
+                ),
+                ("every", models.IntegerField(verbose_name="Every")),
+                (
+                    "freq",
+                    models.CharField(
+                        choices=[
+                            ("microseconds", "Microseconds"),
+                            ("seconds", "Seconds"),
+                            ("minute", "Minute"),
+                            ("hour", "Hour"),
+                            ("day", "Day"),
+                            ("week", "Week"),
+                            ("month", "Month"),
+                            ("year", "Year"),
+                        ],
+                        max_length=150,
+                        verbose_name="Frequency",
+                    ),
+                ),
+                (
+                    "datetime_start",
+                    models.DateTimeField(
+                        default=django.utils.timezone.now, verbose_name="Datetime Start"
+                    ),
+                ),
+                ("sunday", models.BooleanField(default=False, verbose_name="Sunday")),
+                ("monday", models.BooleanField(default=False, verbose_name="Monday")),
+                ("tuesday", models.BooleanField(default=False, verbose_name="Tuesday")),
+                (
+                    "wednesday",
+                    models.BooleanField(default=False, verbose_name="Wednesday"),
+                ),
+                (
+                    "thursday",
+                    models.BooleanField(default=False, verbose_name="Thursday"),
+                ),
+                ("friday", models.BooleanField(default=False, verbose_name="Friday")),
+                (
+                    "saturday",
+                    models.BooleanField(default=False, verbose_name="Saturday"),
+                ),
+                (
+                    "is_onetime",
+                    models.BooleanField(default=False, verbose_name="Is Onetime"),
+                ),
+                (
+                    "product",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="product_scrapesched",
+                        to="api.productlinks",
+                        verbose_name="Product",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Scrape Schedule',
-                'verbose_name_plural': 'Scrape Schedules',
+                "verbose_name": "Scrape Schedule",
+                "verbose_name_plural": "Scrape Schedules",
             },
         ),
         migrations.CreateModel(
-            name='ScrapeLog',
+            name="ScrapeLog",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.UUIDField(blank=True, null=True, unique=True, verbose_name='Name')),
-                ('status', models.CharField(choices=[('in_stock', 'In Stock'), ('out_stock', 'Out of Stock'), ('not_found', 'Not Found'), ('fetch_error', 'Link Fetch Error')], max_length=150, verbose_name='Status')),
-                ('email_sent', models.BooleanField(verbose_name='Email Sent')),
-                ('timestamp', models.DateTimeField(auto_now_add=True, verbose_name='Timestamp')),
-                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='product_scrapelog', to='api.productlinks', verbose_name='Product')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "name",
+                    models.UUIDField(
+                        blank=True, null=True, unique=True, verbose_name="Name"
+                    ),
+                ),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("in_stock", "In Stock"),
+                            ("out_stock", "Out of Stock"),
+                            ("not_found", "Not Found"),
+                            ("fetch_error", "Link Fetch Error"),
+                        ],
+                        max_length=150,
+                        verbose_name="Status",
+                    ),
+                ),
+                ("email_sent", models.BooleanField(verbose_name="Email Sent")),
+                (
+                    "timestamp",
+                    models.DateTimeField(auto_now_add=True, verbose_name="Timestamp"),
+                ),
+                (
+                    "product",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="product_scrapelog",
+                        to="api.productlinks",
+                        verbose_name="Product",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Scrape Log',
-                'verbose_name_plural': 'Scrape Logs',
+                "verbose_name": "Scrape Log",
+                "verbose_name_plural": "Scrape Logs",
             },
         ),
         migrations.CreateModel(
-            name='PriceHistory',
+            name="PriceHistory",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('price', models.FloatField(verbose_name='Price')),
-                ('is_current', models.BooleanField(verbose_name='Is Current')),
-                ('timestamp', models.DateTimeField(auto_now_add=True, verbose_name='Timestamp')),
-                ('currency', models.ForeignKey(on_delete=django.db.models.deletion.RESTRICT, related_name='pricehistory_currency', to='api.pricecurrency', verbose_name='Currency')),
-                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='product_price', to='api.productlinks', verbose_name='Product')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("price", models.FloatField(verbose_name="Price")),
+                ("is_current", models.BooleanField(verbose_name="Is Current")),
+                (
+                    "timestamp",
+                    models.DateTimeField(auto_now_add=True, verbose_name="Timestamp"),
+                ),
+                (
+                    "currency",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.RESTRICT,
+                        related_name="pricehistory_currency",
+                        to="api.pricecurrency",
+                        verbose_name="Currency",
+                    ),
+                ),
+                (
+                    "product",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="product_price",
+                        to="api.productlinks",
+                        verbose_name="Product",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Price History',
-                'verbose_name_plural': 'Price Histories',
+                "verbose_name": "Price History",
+                "verbose_name_plural": "Price Histories",
             },
         ),
     ]

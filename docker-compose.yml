@@ -49,7 +49,7 @@ services:
             - SE_NODE_MAX_SESSIONS=5
         networks:
             - app-grid
-    api:
+    app:
         container_name: api
         restart: always
         build:
@@ -93,7 +93,7 @@ services:
         env_file:
             - .env
         depends_on:
-            - api
+            - app
             - redis
         networks:
             - app-grid
@@ -115,7 +115,7 @@ services:
         env_file:
             - .env
         depends_on:
-            - api
+            - app
             - redis
             - celery-worker
         networks:
@@ -139,7 +139,7 @@ services:
         env_file:
             - .env
         depends_on:
-            - api
+            - app
             - redis
             - celery-worker
         networks:

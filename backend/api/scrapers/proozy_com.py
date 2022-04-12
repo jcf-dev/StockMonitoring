@@ -22,18 +22,15 @@ def _scrape_proozy_com(product_link, **kwargs):
         try:
             product_name = wait.until(
                 ec.visibility_of_element_located(
-                    (
-                        By.XPATH,
-                        "/html/body/main/section[1]/section/div/div[2]/div/h1"
-                    )
+                    (By.XPATH, "/html/body/main/section[1]/section/div/div[2]/div/h1")
                 )
             )
             product_name = product_name.text
         except TimeoutException:
-            product_name = 'Unknown'
+            product_name = "Unknown"
 
         product_info = {
-            'product_name': product_name,
+            "product_name": product_name,
             # 'size': None,
             # 'color': color,
             # 'sku': sku,
@@ -45,4 +42,3 @@ def _scrape_proozy_com(product_link, **kwargs):
         driver.quit()
 
         return product_info
-

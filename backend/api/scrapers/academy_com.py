@@ -21,24 +21,18 @@ def _scrape_academy_com(product_link, **kwargs):
         try:
             product_name = wait.until(
                 ec.visibility_of_element_located(
-                    (
-                        By.XPATH,
-                        "//*[@id='pdpContentWrapper']/section[2]/div[1]/h1"
-                    )
+                    (By.XPATH, "//*[@id='pdpContentWrapper']/section[2]/div[1]/h1")
                 )
             )
             product_name = product_name.text
         except TimeoutException:
-            product_name = 'Unknown'
+            product_name = "Unknown"
 
         # Get Product Price & Currency
         try:
             price = wait.until(
                 ec.visibility_of_element_located(
-                    (
-                        By.CSS_SELECTOR,
-                        "div[data-auid='PDP_ProductPrice']>div>span"
-                    )
+                    (By.CSS_SELECTOR, "div[data-auid='PDP_ProductPrice']>div>span")
                 )
             )
             price = price.text
@@ -52,7 +46,7 @@ def _scrape_academy_com(product_link, **kwargs):
                 ec.visibility_of_element_located(
                     (
                         By.XPATH,
-                        "//*[@id='pdpContentWrapper']/section[3]/header/div/span[2]"
+                        "//*[@id='pdpContentWrapper']/section[3]/header/div/span[2]",
                     )
                 )
             )
@@ -66,7 +60,7 @@ def _scrape_academy_com(product_link, **kwargs):
                 ec.visibility_of_element_located(
                     (
                         By.XPATH,
-                        "//*[@id='pdpContentWrapper']/section[4]/header/div/span[2]"
+                        "//*[@id='pdpContentWrapper']/section[4]/header/div/span[2]",
                     )
                 )
             )
@@ -78,10 +72,7 @@ def _scrape_academy_com(product_link, **kwargs):
         try:
             sku = wait.until(
                 ec.visibility_of_element_located(
-                    (
-                        By.CSS_SELECTOR,
-                        "div[data-auid='sku-data']>span"
-                    )
+                    (By.CSS_SELECTOR, "div[data-auid='sku-data']>span")
                 )
             )
             sku = sku.text
@@ -94,15 +85,11 @@ def _scrape_academy_com(product_link, **kwargs):
         try:
             elem = wait.until(
                 ec.visibility_of_element_located(
-                    (
-                        By.CSS_SELECTOR,
-                        "div[data-auid='sku-data']>span"
-                    )
+                    (By.CSS_SELECTOR, "div[data-auid='sku-data']>span")
                 )
             )
             elem.find_element(
-                by=By.XPATH,
-                value="//div[contains(text(),'Out Of Stock')]"
+                by=By.XPATH, value="//div[contains(text(),'Out Of Stock')]"
             )
         except TimeoutException:
             is_available = True
@@ -110,13 +97,13 @@ def _scrape_academy_com(product_link, **kwargs):
             is_available = True
 
         product_info = {
-            'product_name': product_name,
-            'size': size,
-            'color': color,
-            'sku': sku,
-            'currency': currency,
-            'price': price,
-            'is_available': is_available
+            "product_name": product_name,
+            "size": size,
+            "color": color,
+            "sku": sku,
+            "currency": currency,
+            "price": price,
+            "is_available": is_available,
         }
 
         driver.quit()

@@ -14,125 +14,90 @@ UserModel = get_user_model()
 
 
 class ScrapeScheduleSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = ScrapeSchedule
         fields = [
-            'id',
-            'product',
-            'name',
-            'every',
-            'freq',
-            'datetime_start',
-            'sunday',
-            'monday',
-            'tuesday',
-            'wednesday',
-            'thursday',
-            'friday',
-            'saturday',
-            'is_onetime'
+            "id",
+            "product",
+            "name",
+            "every",
+            "freq",
+            "datetime_start",
+            "sunday",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "is_onetime",
         ]
 
 
 class ScrapeLogSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = ScrapeLog
-        fields = [
-            'id',
-            'product',
-            'name',
-            'status',
-            'email_sent',
-            'timestamp'
-        ]
+        fields = ["id", "product", "name", "status", "email_sent", "timestamp"]
         read_only_fields = (
-            'name',
-            'timestamp',
+            "name",
+            "timestamp",
         )
 
 
 class PriceHistorySerializer(serializers.ModelSerializer):
-
     class Meta:
         model = PriceHistory
-        fields = [
-            'id',
-            'product',
-            'currency',
-            'price',
-            'is_current',
-            'timestamp'
-        ]
-        read_only_fields = (
-            'timestamp',
-        )
+        fields = ["id", "product", "currency", "price", "is_current", "timestamp"]
+        read_only_fields = ("timestamp",)
 
 
 class PriceCurrencySerializer(serializers.ModelSerializer):
-
     class Meta:
         model = PriceCurrency
-        fields = [
-            'id',
-            'currency',
-            'description'
-        ]
+        fields = ["id", "currency", "description"]
 
 
 class SuperAdminUserSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = UserModel
         fields = [
-            'id',
-            'first_name',
-            'last_name',
-            'username',
-            'email',
-            'is_staff',
-            'is_superuser'
+            "id",
+            "first_name",
+            "last_name",
+            "username",
+            "email",
+            "is_staff",
+            "is_superuser",
         ]
 
 
 class UserSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = UserModel
-        fields = [
-            'id',
-            'first_name',
-            'last_name',
-            'username',
-            'email'
-        ]
-        read_only_fields = (
-            'is_staff',
-            'is_superuser'
-        )
+        fields = ["id", "first_name", "last_name", "username", "email"]
+        read_only_fields = ("is_staff", "is_superuser")
 
 
 class ProductLinksSerializer(serializers.ModelSerializer):
 
-    scrape_sched = ScrapeScheduleSerializer(
-        many=True,
-        # read_only=True,
-        source='product_scrapesched',
-        required=False
-    )
-
-    scrape_log = ScrapeLogSerializer(
-        many=True,
-        read_only=True,
-        source='product_scrapelog',
-    )
-
-    price_history = PriceHistorySerializer(
-        many=True,
-        read_only=True,
-        source='product_price',
-    )
+    # scrape_sched = ScrapeScheduleSerializer(
+    #     many=True,
+    #     # read_only=True,
+    #     source='product_scrapesched',
+    #     required=False
+    # )
+    #
+    # scrape_log = ScrapeLogSerializer(
+    #     many=True,
+    #     read_only=True,
+    #     source='product_scrapelog',
+    # )
+    #
+    # price_history = PriceHistorySerializer(
+    #     many=True,
+    #     read_only=True,
+    #     source='product_price',
+    # )
 
     owner = UserSerializer(
         read_only=True,
@@ -142,30 +107,30 @@ class ProductLinksSerializer(serializers.ModelSerializer):
         model = ProductLinks
 
         fields = [
-            'id',
-            'store_link',
-            'store_link_domain',
-            'store_link_preview',
-            'amazon_title',
-            'amazon_link',
-            'product_name',
-            'size',
-            'color',
-            'sku',
-            'remarks',
-            'is_active',
-            'created_at',
-            'updated_at',
-            'owner',
-            'scrape_sched',
-            'scrape_log',
-            'price_history'
+            "id",
+            "store_link",
+            "store_link_domain",
+            "store_link_preview",
+            "amazon_title",
+            "amazon_link",
+            "product_name",
+            "size",
+            "color",
+            "sku",
+            "remarks",
+            "is_active",
+            "created_at",
+            "updated_at",
+            "owner",
+            # 'scrape_sched',
+            # 'scrape_log',
+            # 'price_history'
         ]
 
         read_only_fields = (
-            'store_link_domain',
-            'store_link_preview',
-            'owner',
-            'created_at',
-            'updated_at'
+            "store_link_domain",
+            "store_link_preview",
+            "owner",
+            "created_at",
+            "updated_at",
         )

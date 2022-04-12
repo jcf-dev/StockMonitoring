@@ -24,16 +24,16 @@ def _scrape_macys_com(product_link, **kwargs):
                 ec.visibility_of_element_located(
                     (
                         By.XPATH,
-                        "//*[@id='mainCont']/div/div[2]/div/div/div[1]/div/div[2]/div/div[1]/div/div[1]/h1/div"
+                        "//*[@id='mainCont']/div/div[2]/div/div/div[1]/div/div[2]/div/div[1]/div/div[1]/h1/div",
                     )
                 )
             )
             product_name = product_name.text
         except TimeoutException:
-            product_name = 'Unknown'
+            product_name = "Unknown"
 
         product_info = {
-            'product_name': product_name,
+            "product_name": product_name,
             # 'size': None,
             # 'color': color,
             # 'sku': sku,

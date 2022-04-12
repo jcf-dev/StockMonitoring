@@ -12,43 +12,39 @@ from api.views import home
 
 schema_view = get_schema_view(
     openapi.Info(
-        title=os.getenv('API_TITLE'),
-        default_version=os.getenv('API_VERSION'),
-        description=os.getenv('API_DESCRIPTION'),
-        contact=openapi.Contact(email=os.getenv('API_CONTACT')),
-
+        title=os.getenv("API_TITLE"),
+        default_version=os.getenv("API_VERSION"),
+        description=os.getenv("API_DESCRIPTION"),
+        contact=openapi.Contact(email=os.getenv("API_CONTACT")),
     ),
     public=True,
-    permission_classes=(permissions.AllowAny,)
+    permission_classes=(permissions.AllowAny,),
 )
 
 urlpatterns = [
-    path('', home),
-    path('admin/', admin.site.urls),
-    path('api/v1/', include('api.urls')),
+    path("", home),
+    path("admin/", admin.site.urls),
+    path("api/v1/", include("api.urls")),
     re_path(
-        r'^api/v1/docs(?P<format>\.json|\.yaml)$',
+        r"^api/v1/docs(?P<format>\.json|\.yaml)$",
         schema_view.without_ui(cache_timeout=0),
-        name='schema-json'
+        name="schema-json",
     ),
     path(
-        'api/v1/docs/',
-        schema_view.with_ui('swagger', cache_timeout=0),
-        name='schema-swagger-ui'
+        "api/v1/docs/",
+        schema_view.with_ui("swagger", cache_timeout=0),
+        name="schema-swagger-ui",
     ),
-    path('api/v1/auth/', include('dj_rest_auth.urls')),
+    path("api/v1/auth/", include("dj_rest_auth.urls")),
     path(
-        'api/v1/auth/register/account-confirm-email/<str:key>/',
-        ConfirmEmailView.as_view()
+        "api/v1/auth/register/account-confirm-email/<str:key>/",
+        ConfirmEmailView.as_view(),
     ),
+    path("api/v1/auth/register/", include("dj_rest_auth.registration.urls")),
     path(
-        'api/v1/auth/register/',
-        include('dj_rest_auth.registration.urls')
-    ),
-    path(
-        'api/v1/auth/register/account-confirm-email/',
+        "api/v1/auth/register/account-confirm-email/",
         VerifyEmailView.as_view(),
-        name='account_email_verification_sent'
+        name="account_email_verification_sent",
     ),
 ]
 

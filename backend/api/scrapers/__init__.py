@@ -13,16 +13,16 @@ from .walmart_com import _scrape_walmart_com
 
 
 _scrapers = {
-    'academy.com': _scrape_academy_com,
-    'asos.com':   _scrape_asos_com,
-    'dickssportinggoods.com': _scrape_dickssportinggoods_com,
-    'famousfootwear.com': _scrape_famousfootwear_com,
-    'kohls.com': _scrape_kohls_com,
-    'macys.com': _scrape_macys_com,
-    'proozy.com': _scrape_proozy_com,
-    'shoecarnival.com': _scrape_shoecarnival_com,
-    'shopwss.com': _scrape_shopwss_com,
-    'walmart.com': _scrape_walmart_com,
+    "academy.com": _scrape_academy_com,
+    "asos.com": _scrape_asos_com,
+    "dickssportinggoods.com": _scrape_dickssportinggoods_com,
+    "famousfootwear.com": _scrape_famousfootwear_com,
+    "kohls.com": _scrape_kohls_com,
+    "macys.com": _scrape_macys_com,
+    "proozy.com": _scrape_proozy_com,
+    "shoecarnival.com": _scrape_shoecarnival_com,
+    "shopwss.com": _scrape_shopwss_com,
+    "walmart.com": _scrape_walmart_com,
 }
 
 

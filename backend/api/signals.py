@@ -1,4 +1,3 @@
-
 import uuid
 
 import tldextract
@@ -25,11 +24,11 @@ def extract_domain(sender, instance, **kwargs):
         if instance.product_name:
             title = instance.product_name
             if instance.size:
-                title = f'{title}, {instance.size}'
+                title = f"{title}, {instance.size}"
             if instance.color:
-                title = f'{title}, {instance.color}'
+                title = f"{title}, {instance.color}"
             if instance.sku:
-                title = f'{title} ({instance.sku})'
+                title = f"{title} ({instance.sku})"
         instance.amazon_title = title
     # else:
     #     if instance.product_name:
@@ -54,7 +53,7 @@ def set_scrapelog_name(sender, instance, **kwargs):
 def set_scrape_schedule_name(sender, instance, created, **kwargs):
     if created:
         if not instance.name:
-            instance.name = f'Schedule-{instance.pk:05d}'
+            instance.name = f"Schedule-{instance.pk:05d}"
             instance.save()
 
 
@@ -68,11 +67,12 @@ def set_celery_beat_sched_from_scrape_sched(sender, instance, created, **kwargs)
 def get_screenshot_preview(sender, instance, created, **kwargs):
     if created:
         celery_app.send_task(
-            'get_storelink_preview_task', (
+            "get_storelink_preview_task",
+            (
                 instance.pk,
                 instance.store_link,
                 instance.store_link_domain,
-            )
+            ),
         )
 
 

@@ -2,15 +2,18 @@ from api.scrapers import scrape_website
 
 
 def test_asos_com_product_available():
-    link = 'https://www.asos.com/us/nike/nike-essential-stripe-3-pack-socks-in-white-with-blue-logo/prd/13159718?affid=26521&freelisting=yes'
+    link = "https://www.asos.com/us/nike/nike-essential-stripe-3-pack-socks-in-white-with-blue-logo/prd/13159718?affid=26521&freelisting=yes"
     product = scrape_website(link)
     if product:
-        assert product['product_name'] == "Nike Essential stripe 3 pack socks in white with blue logo"
-        assert product['currency'] == "$"
-        assert product['price'] == "16.00"
-        assert product['size'] is None
-        assert product['color'] == "White"
-        assert product['sku'] == "1544090"
+        assert (
+            product["product_name"]
+            == "Nike Essential stripe 3 pack socks in white with blue logo"
+        )
+        assert product["currency"] == "$"
+        assert product["price"] == "16.00"
+        assert product["size"] is None
+        assert product["color"] == "White"
+        assert product["sku"] == "1544090"
         # assert product['is_available']
     assert product
 
@@ -26,4 +29,3 @@ def test_asos_com_product_available():
 #         assert product['sku'] == "125456458"
 #         assert not product['is_available']
 #     assert product
-

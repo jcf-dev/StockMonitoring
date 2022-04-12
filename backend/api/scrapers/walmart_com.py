@@ -24,16 +24,16 @@ def _scrape_walmart_com(product_link, **kwargs):
                 ec.visibility_of_element_located(
                     (
                         By.XPATH,
-                        "//*[@id='__next']/div[1]/div/div/div/div/section/main/div/div[2]/div/div[1]/div/div/div[1]/div/div/div[1]/section/h1"
+                        "//*[@id='__next']/div[1]/div/div/div/div/section/main/div/div[2]/div/div[1]/div/div/div[1]/div/div/div[1]/section/h1",
                     )
                 )
             )
             product_name = product_name.text
         except TimeoutException:
-            product_name = 'Unknown'
+            product_name = "Unknown"
 
         product_info = {
-            'product_name': product_name,
+            "product_name": product_name,
             # 'size': None,
             # 'color': color,
             # 'sku': sku,
