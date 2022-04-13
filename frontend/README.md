@@ -1,5 +1,3 @@
-# demo1
-
 ## Project setup
 
 ```

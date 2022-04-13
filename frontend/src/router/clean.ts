@@ -14,6 +14,21 @@ const routes: Array<RouteRecordRaw> = [
         name: "dashboard",
         component: () => import("@/views/Dashboard.vue"),
       },
+      {
+        path: "/apps/customers/getting-started",
+        name: "apps-customers-getting-started",
+        component: () => import("@/views/apps/customers/GettingStarted.vue"),
+      },
+      {
+        path: "/apps/customers/customers-listing",
+        name: "apps-customers-listing",
+        component: () => import("@/views/apps/customers/CustomersListing.vue"),
+      },
+      {
+        path: "/apps/customers/customer-details",
+        name: "apps-customers-details",
+        component: () => import("@/views/apps/customers/CustomerDetails.vue"),
+      },
     ],
   },
   {
@@ -26,12 +41,12 @@ const routes: Array<RouteRecordRaw> = [
         component: () =>
           import("@/views/crafted/authentication/basic-flow/SignIn.vue"),
       },
-      {
-        path: "/sign-up",
-        name: "sign-up",
-        component: () =>
-          import("@/views/crafted/authentication/basic-flow/SignUp.vue"),
-      },
+      // {
+      //   path: "/sign-up",
+      //   name: "sign-up",
+      //   component: () =>
+      //     import("@/views/crafted/authentication/basic-flow/SignUp.vue"),
+      // },
       {
         path: "/password-reset",
         name: "password-reset",
@@ -60,9 +75,13 @@ const router = createRouter({
 router.beforeEach(() => {
   // reset config to initial state
   store.commit(Mutations.RESET_LAYOUT_CONFIG);
+  const hasAccessToken = JwtService.getToken("access");
 
-  store.dispatch(Actions.VERIFY_AUTH, { api_token: JwtService.getToken() });
-
+  if (!hasAccessToken) {
+    store.dispatch(Actions.VERIFY_AUTH, {
+      token: JwtService.getToken("access"),
+    });
+  }
   // Scroll page to top on every route change
   setTimeout(() => {
     window.scrollTo(0, 0);

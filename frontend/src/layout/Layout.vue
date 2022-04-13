@@ -10,10 +10,8 @@
       :darkLogo="themeDarkLogo"
     />
     <!-- end:: Aside Left -->
-
     <div id="kt_wrapper" class="d-flex flex-column flex-row-fluid wrapper">
       <KTHeader :title="pageTitle" />
-
       <!-- begin:: Content -->
       <div id="kt_content" class="content d-flex flex-column flex-column-fluid">
         <!-- begin:: Content Head -->
@@ -44,14 +42,7 @@
   </div>
   <!-- end:: Body -->
   <KTScrollTop />
-  <KTDrawerMessenger />
   <KTUserMenu />
-  <KTCreateApp />
-  <KTInviteFriendsModal />
-
-  <KTToolButtons />
-  <KTDemosDrawer />
-  <KTHelpDrawer />
 </template>
 
 <script lang="ts">
@@ -66,12 +57,6 @@ import KTToolbar from "@/layout/toolbar/Toolbar.vue";
 import KTScrollTop from "@/layout/extras/ScrollTop.vue";
 import KTUserMenu from "@/layout/header/partials/ActivityDrawer.vue";
 import KTLoader from "@/components/Loader.vue";
-import KTCreateApp from "@/components/modals/wizards/CreateAppModal.vue";
-import KTInviteFriendsModal from "@/components/modals/general/InviteFriendsModal.vue";
-import KTDemosDrawer from "@/layout/extras/DemosDrawer.vue";
-import KTHelpDrawer from "@/layout/extras/HelpDrawer.vue";
-import KTToolButtons from "@/layout/extras/ToolButtons.vue";
-import KTDrawerMessenger from "@/layout/extras/MessengerDrawer.vue";
 import { Actions } from "@/store/enums/StoreEnums";
 import { MenuComponent } from "@/assets/ts/components";
 import { removeModalBackdrop } from "@/core/helpers/dom";
@@ -95,13 +80,7 @@ export default defineComponent({
     KTFooter,
     KTToolbar,
     KTScrollTop,
-    KTCreateApp,
-    KTInviteFriendsModal,
     KTUserMenu,
-    KTDemosDrawer,
-    KTHelpDrawer,
-    KTToolButtons,
-    KTDrawerMessenger,
     KTLoader,
   },
   setup() {

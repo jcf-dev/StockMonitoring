@@ -148,26 +148,26 @@ services:
             - celery-worker
         networks:
             - app-grid
-    frontend:
-        container_name: frontend
-        restart: always
-        build:
-            context: ./frontend
-            dockerfile: ./Dockerfile
-        working_dir: /src/frontend/
-        command: [ "yarn","run","dev","--host", "0.0.0.0", "--port", "3000" ]
-        env_file:
-            - .env
-        volumes:
-            - ./frontend/:/src/frontend/
-            - /src/frontend/node_modules/ # Hack to skip host"s node_modules folder
-        ports:
-            - "3000:3000"
-        depends_on:
-            - db
-            - app
-        networks:
-            - app-grid
+#    frontend:
+#        container_name: frontend
+#        restart: always
+#        build:
+#            context: ./frontend
+#            dockerfile: ./Dockerfile
+#        working_dir: /src/frontend/
+#        command: [ "yarn","run","dev","--host", "0.0.0.0", "--port", "3000" ]
+#        env_file:
+#            - .env
+#        volumes:
+#            - ./frontend/:/src/frontend/
+#            - /src/frontend/node_modules/ # Hack to skip host"s node_modules folder
+#        ports:
+#            - "3000:3000"
+#        depends_on:
+#            - db
+#            - app
+#        networks:
+#            - app-grid
 networks:
     app-grid:
         driver: bridge

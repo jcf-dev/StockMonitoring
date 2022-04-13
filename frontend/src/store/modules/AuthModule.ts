@@ -5,10 +5,10 @@ import { Module, Action, Mutation, VuexModule } from "vuex-module-decorators";
 
 export interface User {
   name: string;
-  surname: string;
   email: string;
   password: string;
-  api_token: string;
+  access_token: string;
+  refresh_token: string;
 }
 
 export interface UserAuthInfo {
@@ -21,7 +21,7 @@ export interface UserAuthInfo {
 export default class AuthModule extends VuexModule implements UserAuthInfo {
   errors = {};
   user = {} as User;
-  isAuthenticated = !!JwtService.getToken();
+  isAuthenticated = !!JwtService.getToken("access");
 
   /**
    * Get current user object
@@ -57,7 +57,9 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
     this.isAuthenticated = true;
     this.user = user;
     this.errors = {};
-    JwtService.saveToken(user.api_token);
+    console.log(user);
+    JwtService.saveToken("access", user.access_token);
+    JwtService.saveToken("refresh", user.refresh_token);
   }
 
   @Mutation
@@ -75,12 +77,13 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
     this.isAuthenticated = false;
     this.user = {} as User;
     this.errors = [];
-    JwtService.destroyToken();
+    JwtService.destroyToken("access");
+    JwtService.destroyToken("refresh");
   }
 
   @Action
   [Actions.LOGIN](credentials) {
-    return ApiService.post("login", credentials)
+    return ApiService.post("/auth/login/", credentials)
       .then(({ data }) => {
         this.context.commit(Mutations.SET_AUTH, data);
       })
@@ -96,7 +99,7 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
 
   @Action
   [Actions.REGISTER](credentials) {
-    return ApiService.post("register", credentials)
+    return ApiService.post("/auth/register/", credentials)
       .then(({ data }) => {
         this.context.commit(Mutations.SET_AUTH, data);
       })
@@ -107,7 +110,7 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
 
   @Action
   [Actions.FORGOT_PASSWORD](payload) {
-    return ApiService.post("forgot_password", payload)
+    return ApiService.post("/auth/password/reset/", payload)
       .then(() => {
         this.context.commit(Mutations.SET_ERROR, {});
       })
@@ -118,9 +121,9 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
 
   @Action
   [Actions.VERIFY_AUTH](payload) {
-    if (JwtService.getToken()) {
+    if (JwtService.getToken("access")) {
       ApiService.setHeader();
-      ApiService.post("verify_token", payload)
+      ApiService.post("/auth/token/verify/", payload)
         .then(({ data }) => {
           this.context.commit(Mutations.SET_AUTH, data);
         })

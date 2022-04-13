@@ -5,11 +5,11 @@
   >
     <!--begin::Content-->
     <div class="d-flex flex-center flex-column flex-column-fluid p-10 pb-lg-20">
-      <!--begin::Logo-->
+      <!--begin::Logo
       <a href="#" class="mb-12">
         <img alt="Logo" src="media/logos/logo-1.svg" class="h-45px" />
       </a>
-      <!--end::Logo-->
+      end::Logo-->
 
       <router-view></router-view>
     </div>
