@@ -54,8 +54,9 @@ services:
         restart: always
         build:
             context: .
+            dockerfile: ./backend/Dockerfile
         working_dir: /src/backend/
-        command: ['gunicorn','--bind','0.0.0.0:8000','core.wsgi:application','--workers', '2']
+        command: ["gunicorn","--bind","0.0.0.0:8000","core.wsgi:application","--workers", "2"]
         env_file:
             - .env
         volumes:
@@ -65,7 +66,7 @@ services:
             - ./files/logs/:/src/files/logs
             - ./files/templates/:/src/files/templates
         ports:
-            - '8000:8000'
+            - "8000:8000"
         depends_on:
             - db
             - selenium-hub
@@ -82,8 +83,9 @@ services:
         restart: always
         build:
             context: .
+            dockerfile: ./backend/Dockerfile
         working_dir: /src/backend/
-        command: ['celery','-A','core','worker','-l','INFO']
+        command: ["celery","-A","core","worker","-l","INFO"]
         volumes:
             - ./backend/:/src/backend
             - ./files/static/:/src/files/static
@@ -102,8 +104,9 @@ services:
         restart: always
         build:
             context: .
+            dockerfile: ./backend/Dockerfile
         working_dir: /src/backend/
-        command: ['celery','-A','core','flower','--port=5555', '-l','INFO']
+        command: ["celery","-A","core","flower","--port=5555", "-l","INFO"]
         volumes:
             - ./backend/:/src/backend
             - ./files/static/:/src/files/static
@@ -111,7 +114,7 @@ services:
             - ./files/logs/:/src/files/logs
             - ./files/templates/:/src/files/templates
         ports:
-            - '5555:5555'
+            - "5555:5555"
         env_file:
             - .env
         depends_on:
@@ -125,10 +128,11 @@ services:
         restart: always
         build:
             context: .
+            dockerfile: ./backend/Dockerfile
         working_dir: /src/backend/
         command: [
-            'celery','-A','core','beat','-l','INFO',
-            '--scheduler', 'django_celery_beat.schedulers:DatabaseScheduler'
+            "celery","-A","core","beat","-l","INFO",
+            "--scheduler", "django_celery_beat.schedulers:DatabaseScheduler"
         ]
         volumes:
             - ./backend/:/src/backend
@@ -142,6 +146,26 @@ services:
             - app
             - redis
             - celery-worker
+        networks:
+            - app-grid
+    frontend:
+        container_name: frontend
+        restart: always
+        build:
+            context: ./frontend
+            dockerfile: ./Dockerfile
+        working_dir: /src/frontend/
+        command: [ "yarn","run","dev","--host", "0.0.0.0", "--port", "3000" ]
+        env_file:
+            - .env
+        volumes:
+            - ./frontend/:/src/frontend/
+            - /src/frontend/node_modules/ # Hack to skip host"s node_modules folder
+        ports:
+            - "3000:3000"
+        depends_on:
+            - db
+            - app
         networks:
             - app-grid
 networks:
