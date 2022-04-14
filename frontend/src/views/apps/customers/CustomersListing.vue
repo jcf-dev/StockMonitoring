@@ -13,7 +13,7 @@
             v-model="search"
             @input="searchItems()"
             class="form-control form-control-solid w-250px ps-15"
-            placeholder="Search Customers"
+            placeholder="Search Product Link"
           />
         </div>
         <!--end::Search-->
@@ -50,7 +50,7 @@
             <span class="svg-icon svg-icon-2">
               <inline-svg src="media/icons/duotune/arrows/arr075.svg" />
             </span>
-            Add Customer
+            Add Product Link
           </button>
           <!--end::Add customer-->
         </div>
@@ -238,7 +238,7 @@ export default defineComponent({
     const initCustomers = ref<Array<ICustomer>>([]);
 
     onMounted(() => {
-      setCurrentPageBreadcrumbs("Customers Listing", ["Apps", "Customers"]);
+      setCurrentPageBreadcrumbs("Product Links", ["Apps", "Product Links"]);
       initCustomers.value.splice(0, tableData.value.length, ...tableData.value);
     });
 

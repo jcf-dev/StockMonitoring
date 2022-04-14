@@ -57,7 +57,6 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
     this.isAuthenticated = true;
     this.user = user;
     this.errors = {};
-    console.log(user);
     JwtService.saveToken("access", user.access_token);
     JwtService.saveToken("refresh", user.refresh_token);
   }
@@ -123,14 +122,10 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
   [Actions.VERIFY_AUTH](payload) {
     if (JwtService.getToken("access")) {
       ApiService.setHeader();
-      ApiService.post("/auth/token/verify/", payload)
-        .then(({ data }) => {
-          this.context.commit(Mutations.SET_AUTH, data);
-        })
-        .catch(({ response }) => {
-          this.context.commit(Mutations.SET_ERROR, response.data.errors);
-          this.context.commit(Mutations.PURGE_AUTH);
-        });
+      ApiService.post("/auth/token/verify/", payload).catch(({ response }) => {
+        this.context.commit(Mutations.SET_ERROR, response);
+        this.context.commit(Mutations.PURGE_AUTH);
+      });
     } else {
       this.context.commit(Mutations.PURGE_AUTH);
     }
