@@ -15,19 +15,10 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/views/Dashboard.vue"),
       },
       {
-        path: "/apps/customers/getting-started",
-        name: "apps-customers-getting-started",
-        component: () => import("@/views/apps/customers/GettingStarted.vue"),
-      },
-      {
-        path: "/apps/customers/customers-listing",
-        name: "apps-customers-listing",
-        component: () => import("@/views/apps/customers/CustomersListing.vue"),
-      },
-      {
-        path: "/apps/customers/customer-details",
-        name: "apps-customers-details",
-        component: () => import("@/views/apps/customers/CustomerDetails.vue"),
+        path: "/apps/product-link/list",
+        name: "product-link-listing",
+        component: () =>
+          import("@/views/apps/product-link/ProductLinkList.vue"),
       },
     ],
   },

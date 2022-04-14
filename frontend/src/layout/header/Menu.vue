@@ -47,7 +47,7 @@
 import { defineComponent } from "vue";
 import { useRoute } from "vue-router";
 import { useI18n } from "vue-i18n/index";
-import MainMenuConfig from "@/core/config/CleanMainMenuConfig";
+import MainMenuConfig from "@/core/config/MainMenuConfig";
 import { headerMenuIcons } from "@/core/helpers/config";
 import { version } from "@/core/helpers/documentation";
 

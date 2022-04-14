@@ -158,7 +158,7 @@ import { useI18n } from "vue-i18n/index";
 import { useRoute } from "vue-router";
 import { version } from "@/core/helpers/documentation";
 import { asideMenuIcons } from "@/core/helpers/config";
-import MainMenuConfig from "@/core/config/CleanMainMenuConfig";
+import MainMenuConfig from "@/core/config/MainMenuConfig";
 
 export default defineComponent({
   name: "kt-menu",

@@ -13,7 +13,7 @@
         <!--begin::Modal header-->
         <div class="modal-header" id="kt_modal_add_customer_header">
           <!--begin::Modal title-->
-          <h2 class="fw-bolder">Add a Customer</h2>
+          <h2 class="fw-bolder">Track Online Product</h2>
           <!--end::Modal title-->
 
           <!--begin::Close-->

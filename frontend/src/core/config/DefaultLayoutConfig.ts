@@ -8,12 +8,12 @@ const config: LayoutConfigTypes = {
     type: "default",
     primaryColor: "#009EF7",
     logo: {
-      dark: "media/logos/logo-1-dark.svg",
-      light: "media/logos/logo-1.svg",
+      dark: "media/logos/wbsm-logo-dark.png",
+      light: "media/logos/wbsm-logo-light.png",
     },
   },
   illustrations: {
-    set: "sketchy-1",
+    set: "sigma-1",
   },
   loader: {
     logo: "media/logos/logo-1-dark.svg",
@@ -50,7 +50,7 @@ const config: LayoutConfigTypes = {
     hoverable: true,
   },
   content: {
-    width: "fixed",
+    width: "fluid",
   },
   footer: {
     width: "fluid",

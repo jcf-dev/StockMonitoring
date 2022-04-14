@@ -104,38 +104,58 @@
         :table-header="tableHeader"
         :enable-items-per-page-dropdown="true"
       >
-        <template v-slot:cell-checkbox="{ row: customer }">
+        <template v-slot:cell-checkbox="{ row: product_link }">
           <div
             class="form-check form-check-sm form-check-custom form-check-solid"
           >
             <input
               class="form-check-input"
               type="checkbox"
-              :value="customer.id"
+              :value="product_link.id"
               v-model="checkedCustomers"
             />
           </div>
         </template>
-        <template v-slot:cell-name="{ row: customer }">
-          {{ customer.name }}
+        <template v-slot:cell-store_link_domain="{ row: product_link }">
+          {{ product_link.store_link_domain }}
         </template>
-        <template v-slot:cell-email="{ row: customer }">
-          <a href="#" class="text-gray-600 text-hover-primary mb-1">
-            {{ customer.email }}
+        <template v-slot:cell-product_name="{ row: product_link }">
+          {{ product_link.product_name }}
+        </template>
+        <template v-slot:cell-store_link="{ row: product_link }">
+          <a
+            :href="product_link.store_link"
+            class="text-gray-600 text-hover-primary mb-1"
+            target="_blank"
+          >
+            {{ product_link.store_link }}
           </a>
         </template>
-        <template v-slot:cell-company="{ row: customer }">
-          {{ customer.company }}
+        <template v-slot:cell-size="{ row: product_link }">
+          {{ product_link.size }}
         </template>
-        <template v-slot:cell-paymentMethod="{ row: customer }">
-          <img :src="customer.payment.icon" class="w-35px me-3" alt="" />{{
-            customer.payment.ccnumber
-          }}
+        <template v-slot:cell-color="{ row: product_link }">
+          {{ product_link.color }}
         </template>
-        <template v-slot:cell-date="{ row: customer }">
-          {{ customer.date }}
+        <template v-slot:cell-sku="{ row: product_link }">
+          {{ product_link.sku }}
         </template>
-        <template v-slot:cell-actions="{ row: customer }">
+        <template v-slot:cell-is_active="{ row: product_link }">
+          <div
+            class="form-check form-check-sm form-check-custom form-check-solid"
+          >
+            <input
+              class="form-check-input"
+              type="checkbox"
+              :value="product_link.is_active"
+              :checked="product_link.is_active"
+            />
+          </div>
+        </template>
+        <template v-slot:cell-updated_at="{ row: product_link }">
+          {{ product_link.updated_at }}
+        </template>
+        <template v-slot:cell-actions="{ row: product_link }">
           <a
             href="#"
             class="btn btn-sm btn-light btn-active-light-primary"
@@ -163,7 +183,7 @@
             <!--end::Menu item-->
             <!--begin::Menu item-->
             <div class="menu-item px-3">
-              <a @click="deleteCustomer(customer.id)" class="menu-link px-3"
+              <a @click="deleteCustomer(product_link.id)" class="menu-link px-3"
                 >Delete</a
               >
             </div>
@@ -183,13 +203,13 @@
 import { defineComponent, ref, onMounted } from "vue";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 import ExportCustomerModal from "@/components/modals/forms/ExportCustomerModal.vue";
-import AddCustomerModal from "@/components/modals/forms/AddCustomerModal.vue";
+import AddCustomerModal from "@/components/modals/forms/AddProductLinkModal.vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
-import customers from "@/core/data/customers";
-import { ICustomer } from "@/core/data/customers";
+import productLinks from "@/core/data/product-links";
+import { IProductLink } from "@/core/data/product-links";
 
 export default defineComponent({
-  name: "customers-listing",
+  name: "product-link-listing",
   components: {
     Datatable,
     ExportCustomerModal,
@@ -203,29 +223,43 @@ export default defineComponent({
         sortable: false,
       },
       {
-        name: "Customer Name",
-        key: "name",
+        name: "Domain",
+        key: "store_link_domain",
         sortable: true,
       },
       {
-        name: "Email",
-        key: "email",
+        name: "Link",
+        key: "store_link",
         sortable: true,
       },
       {
-        name: "Company",
-        key: "company",
+        name: "Product Name",
+        key: "product_name",
         sortable: true,
       },
       {
-        name: "Payment Method",
-        key: "paymentMethod",
-        sortingField: "payment.label",
+        name: "Size",
+        key: "size",
         sortable: true,
       },
       {
-        name: "Created Date",
-        key: "date",
+        name: "Color",
+        key: "color",
+        sortable: true,
+      },
+      {
+        name: "SKU",
+        key: "sku",
+        sortable: true,
+      },
+      {
+        name: "Active",
+        key: "is_active",
+        sortable: true,
+      },
+      {
+        name: "Last Updated",
+        key: "updated_at",
         sortable: true,
       },
       {
@@ -234,12 +268,16 @@ export default defineComponent({
       },
     ]);
 
-    const tableData = ref<Array<ICustomer>>(customers);
-    const initCustomers = ref<Array<ICustomer>>([]);
+    const tableData = ref<Array<IProductLink>>(productLinks);
+    const initProductLink = ref<Array<IProductLink>>([]);
 
     onMounted(() => {
-      setCurrentPageBreadcrumbs("Product Links", ["Apps", "Product Links"]);
-      initCustomers.value.splice(0, tableData.value.length, ...tableData.value);
+      setCurrentPageBreadcrumbs("List", ["Apps", "Product Link"]);
+      initProductLink.value.splice(
+        0,
+        tableData.value.length,
+        ...tableData.value
+      );
     });
 
     const deleteFewCustomers = () => {
@@ -259,9 +297,13 @@ export default defineComponent({
 
     const search = ref<string>("");
     const searchItems = () => {
-      tableData.value.splice(0, tableData.value.length, ...initCustomers.value);
+      tableData.value.splice(
+        0,
+        tableData.value.length,
+        ...initProductLink.value
+      );
       if (search.value !== "") {
-        let results: Array<ICustomer> = [];
+        let results: Array<IProductLink> = [];
         for (let j = 0; j < tableData.value.length; j++) {
           if (searchingFunc(tableData.value[j], search.value)) {
             results.push(tableData.value[j]);
