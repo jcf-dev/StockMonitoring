@@ -53,6 +53,42 @@ const productLinks: Array<IProductLink> = [
     updated_at: "updated",
     owner: 1,
   },
+  {
+    id: 3,
+    store_link:
+      "https://www.asos.com/us/nike/nike-essential-stripe-3-pack-socks-in-white-with-blue-logo/prd/13159718?affid=26521&freelisting=yes",
+    store_link_domain: "asos.com",
+    store_link_preview: "store preview",
+    amazon_title: "amazon title",
+    amazon_link: "amazon link",
+    product_name: "Nike Essential stripe 3 pack socks in white with blue logo",
+    size: "size",
+    color: "color",
+    sku: "sku",
+    remarks: "remarks",
+    is_active: true,
+    created_at: "created",
+    updated_at: "updated",
+    owner: 1,
+  },
+  {
+    id: 4,
+    store_link:
+      "https://www.asos.com/us/nike/nike-essential-stripe-3-pack-socks-in-white-with-blue-logo/prd/13159718?affid=26521&freelisting=yes",
+    store_link_domain: "asos.com",
+    store_link_preview: "store preview",
+    amazon_title: "amazon title",
+    amazon_link: "amazon link",
+    product_name: "Nike Essential stripe 3 pack socks in white with blue logo",
+    size: "size",
+    color: "color",
+    sku: "sku",
+    remarks: "remarks",
+    is_active: true,
+    created_at: "created",
+    updated_at: "updated",
+    owner: 1,
+  },
 ];
 
 export { IProductLink };

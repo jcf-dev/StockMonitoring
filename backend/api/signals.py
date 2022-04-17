@@ -4,7 +4,14 @@ import tldextract
 from django.db.models.signals import post_save, pre_save, post_delete
 from django.dispatch import receiver
 from django.conf import settings
-from django_celery_beat import models
+from django_celery_beat.models import (
+    IntervalSchedule,
+    PeriodicTasks,
+    CrontabSchedule,
+    PERIOD_CHOICES,
+    SINGULAR_PERIODS,
+
+)
 
 from core import celery_app
 from .models import (
@@ -50,17 +57,11 @@ def set_scrapelog_name(sender, instance, **kwargs):
 
 
 @receiver(post_save, sender=ScrapeSchedule)
-def set_scrape_schedule_name(sender, instance, created, **kwargs):
+def set_scrape_schedule_name_and_celery_beat(sender, instance, created, **kwargs):
     if created:
         if not instance.name:
             instance.name = f"Schedule-{instance.pk:05d}"
             instance.save()
-
-
-@receiver(post_save, sender=ScrapeSchedule)
-def set_celery_beat_sched_from_scrape_sched(sender, instance, created, **kwargs):
-    if created:
-        pass
 
 
 @receiver(post_save, sender=ProductLinks)
