@@ -9,3 +9,4 @@ WORKDIR /src/backend
 COPY requirements.txt requirements.txt
 RUN pip3 install --upgrade pip
 RUN pip3 install -r requirements.txt
+RUN pip3 install https://github.com/celery/django-celery-beat/zipball/master#egg=django-celery-beat
