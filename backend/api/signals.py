@@ -10,7 +10,6 @@ from django_celery_beat.models import (
     CrontabSchedule,
     PERIOD_CHOICES,
     SINGULAR_PERIODS,
-
 )
 
 from core import celery_app
