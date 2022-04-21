@@ -19,7 +19,7 @@
     "@popperjs/core": "~2.10.1",
     "@tinymce/tinymce-vue": "^4.0.4",
     "@types/object-path": "^0.11.0",
-    "@vueform/multiselect": "^1.2.5",
+    "@vueform/multiselect": "^2.3.3",
     "animate.css": "^4.1.1",
     "apexcharts": "3.24.0",
     "axios": "^0.26.1",
