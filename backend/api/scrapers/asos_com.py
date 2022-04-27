@@ -7,6 +7,8 @@ from ..utils import _get_webdriver
 
 
 # TODO: asos.com requires size to be supplied to determining if the product is in-stock
+
+# //*[@id="att_lightbox_close"]
 def _scrape_asos_com(product_link, **kwargs):
     driver = _get_webdriver()
     if driver:
@@ -17,6 +19,17 @@ def _scrape_asos_com(product_link, **kwargs):
             return False
 
         wait = WebDriverWait(driver, timeout=1)
+
+        # Click Lightbox X if exists
+        try:
+            lightbox_x = wait.until(
+                ec.visibility_of_element_located(
+                    (By.XPATH, "//*[@id='att_lightbox_close']")
+                )
+            )
+            lightbox_x.click()
+        except TimeoutException:
+            pass
 
         # Get Product Name
         try:
@@ -64,6 +77,15 @@ def _scrape_asos_com(product_link, **kwargs):
         except TimeoutException:
             sku = None
 
+        wait = WebDriverWait(driver, timeout=15)
+        try:
+            wait.until(
+                ec.visibility_of_element_located((By.XPATH, "//*[@id='oos-label']/h3"))
+            )
+            is_available = False
+        except TimeoutException:
+            is_available = True
+
         product_info = {
             "product_name": product_name,
             "size": None,
@@ -71,7 +93,7 @@ def _scrape_asos_com(product_link, **kwargs):
             "sku": sku,
             "currency": currency,
             "price": price[1:],
-            "is_available": None,
+            "is_available": is_available,
         }
 
         driver.quit()
