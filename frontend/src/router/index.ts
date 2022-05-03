@@ -1,6 +1,6 @@
 import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
 import store from "@/store";
-import { Mutations, Actions } from "@/store/enums/StoreEnums";
+import { Actions, Mutations } from "@/store/enums/StoreEnums";
 import JwtService from "@/core/services/JwtService";
 
 const routes: Array<RouteRecordRaw> = [
@@ -15,10 +15,10 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/views/Dashboard.vue"),
       },
       {
-        path: "/apps/product-link/list",
-        name: "product-link-listing",
+        path: "/apps/product-links",
+        name: "product-links",
         component: () =>
-          import("@/views/apps/product-link/ProductLinkList.vue"),
+          import("@/views/apps/product-link/ProductLinksApp.vue"),
       },
     ],
   },

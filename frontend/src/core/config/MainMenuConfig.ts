@@ -11,19 +11,12 @@ const DocMenuConfig = [
   },
   {
     heading: "apps",
-    route: "/apps",
     pages: [
       {
-        sectionTitle: "Product Link",
-        route: "/product-link",
+        heading: "Product Link",
+        route: "/apps/product-links",
         svgIcon: "media/icons/duotune/coding/cod003.svg",
         fontIcon: "bi-printer",
-        sub: [
-          {
-            heading: "List",
-            route: "/apps/product-link/list",
-          },
-        ],
       },
     ],
   },

@@ -49,14 +49,20 @@ class ApiService {
   /**
    * @description send the GET HTTP request
    * @param resource: string
-   * @param slug: string
    * @returns Promise<AxiosResponse>
    */
-  public static get(
-    resource: string,
-    slug = "" as string
-  ): Promise<AxiosResponse> {
-    return ApiService.vueInstance.axios.get(`${resource}/${slug}`);
+  public static get_all(resource: string): Promise<AxiosResponse> {
+    return ApiService.vueInstance.axios.get(resource);
+  }
+
+  /**
+   * @description send the GET HTTP request
+   * @param resource: string
+   * @param id: number
+   * @returns Promise<AxiosResponse>
+   */
+  public static get(resource: string, id: number): Promise<AxiosResponse> {
+    return ApiService.vueInstance.axios.get(`${resource}/${id}`);
   }
 
   /**
@@ -75,16 +81,16 @@ class ApiService {
   /**
    * @description send the UPDATE HTTP request
    * @param resource: string
-   * @param slug: string
+   * @param id: number
    * @param params: AxiosRequestConfig
    * @returns Promise<AxiosResponse>
    */
   public static update(
     resource: string,
-    slug: string,
+    id: number,
     params: AxiosRequestConfig
   ): Promise<AxiosResponse> {
-    return ApiService.vueInstance.axios.put(`${resource}/${slug}`, params);
+    return ApiService.vueInstance.axios.put(`${resource}/${id}`, params);
   }
 
   /**
@@ -103,10 +109,11 @@ class ApiService {
   /**
    * @description Send the DELETE HTTP request
    * @param resource: string
+   * @param id: number
    * @returns Promise<AxiosResponse>
    */
-  public static delete(resource: string): Promise<AxiosResponse> {
-    return ApiService.vueInstance.axios.delete(resource);
+  public static delete(resource: string, id: number): Promise<AxiosResponse> {
+    return ApiService.vueInstance.axios.delete(`${resource}/${id}`);
   }
 }
 

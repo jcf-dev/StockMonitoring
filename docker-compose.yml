@@ -94,6 +94,8 @@ services:
             - ./files/templates/:/src/files/templates
         env_file:
             - .env
+        environment:
+            - DEBUG=0
         depends_on:
             - app
             - redis
@@ -117,6 +119,8 @@ services:
             - "5555:5555"
         env_file:
             - .env
+        environment:
+            - DEBUG=0
         depends_on:
             - app
             - redis
@@ -142,6 +146,8 @@ services:
             - ./files/templates/:/src/files/templates
         env_file:
             - .env
+        environment:
+            - DEBUG=0
         depends_on:
             - app
             - redis

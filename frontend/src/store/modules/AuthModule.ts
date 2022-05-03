@@ -2,6 +2,7 @@ import ApiService from "@/core/services/ApiService";
 import JwtService from "@/core/services/JwtService";
 import { Actions, Mutations } from "@/store/enums/StoreEnums";
 import { Module, Action, Mutation, VuexModule } from "vuex-module-decorators";
+import Endpoints from "@/core/http/endpoints";
 
 export interface User {
   name: string;
@@ -82,7 +83,7 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
 
   @Action
   [Actions.LOGIN](credentials) {
-    return ApiService.post("/auth/login/", credentials)
+    return ApiService.post(Endpoints.AUTH_LOGIN, credentials)
       .then(({ data }) => {
         this.context.commit(Mutations.SET_AUTH, data);
       })
@@ -98,7 +99,7 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
 
   @Action
   [Actions.REGISTER](credentials) {
-    return ApiService.post("/auth/register/", credentials)
+    return ApiService.post(Endpoints.AUTH_REGISTER, credentials)
       .then(({ data }) => {
         this.context.commit(Mutations.SET_AUTH, data);
       })
@@ -109,7 +110,7 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
 
   @Action
   [Actions.FORGOT_PASSWORD](payload) {
-    return ApiService.post("/auth/password/reset/", payload)
+    return ApiService.post(Endpoints.AUTH_PASSWORD_RESET, payload)
       .then(() => {
         this.context.commit(Mutations.SET_ERROR, {});
       })
@@ -122,10 +123,12 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
   [Actions.VERIFY_AUTH](payload) {
     if (JwtService.getToken("access")) {
       ApiService.setHeader();
-      ApiService.post("/auth/token/verify/", payload).catch(({ response }) => {
-        this.context.commit(Mutations.SET_ERROR, response);
-        this.context.commit(Mutations.PURGE_AUTH);
-      });
+      ApiService.post(Endpoints.AUTH_TOKEN_VERIFY, payload).catch(
+        ({ response }) => {
+          this.context.commit(Mutations.SET_ERROR, response);
+          this.context.commit(Mutations.PURGE_AUTH);
+        }
+      );
     } else {
       this.context.commit(Mutations.PURGE_AUTH);
     }

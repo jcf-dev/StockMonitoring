@@ -56,12 +56,6 @@
             >Password</label
           >
           <!--end::Label-->
-
-          <!--begin::Link-->
-          <router-link to="/password-reset" class="link-primary fs-6 fw-bolder">
-            Forgot Password ?
-          </router-link>
-          <!--end::Link-->
         </div>
         <!--end::Wrapper-->
 
@@ -102,6 +96,14 @@
         <!--end::Submit button-->
       </div>
       <!--end::Actions-->
+
+      <!--begin::Link-->
+      <div class="text-center">
+        <router-link to="/password-reset" class="link-primary fs-6 fw-bolder">
+          Forgot Password ?
+        </router-link>
+      </div>
+      <!--end::Link-->
     </Form>
     <!--end::Form-->
   </div>
@@ -139,7 +141,7 @@ export default defineComponent({
     //Form submit function
     const onSubmitLogin = async (values) => {
       // Clear existing errors
-      store.dispatch(Actions.LOGOUT);
+      await store.dispatch(Actions.LOGOUT);
 
       if (submitButton.value) {
         // eslint-disable-next-line
@@ -181,7 +183,7 @@ export default defineComponent({
       //Deactivate indicator
       submitButton.value?.removeAttribute("data-kt-indicator");
       // eslint-disable-next-line
-        submitButton.value!.disabled = false;
+      submitButton.value!.disabled = false;
     };
 
     return {
