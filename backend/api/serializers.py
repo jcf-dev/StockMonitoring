@@ -27,13 +27,14 @@ class ScrapeScheduleSerializer(serializers.ModelSerializer):
             "every",
             "freq",
             "datetime_start",
-            "sunday",
-            "monday",
-            "tuesday",
-            "wednesday",
-            "thursday",
-            "friday",
-            "saturday",
+            "timezone",
+            # "sunday",
+            # "monday",
+            # "tuesday",
+            # "wednesday",
+            # "thursday",
+            # "friday",
+            # "saturday",
             "is_onetime",
         ]
 
@@ -106,8 +107,8 @@ class ProductLinksSerializer(serializers.ModelSerializer):
     #     read_only=True,
     #     source='product_price',
     # )
-    created_at = serializers.DateTimeField(format=DATE_TIME_FORMAT)
-    updated_at = serializers.DateTimeField(format=DATE_TIME_FORMAT)
+    created_at = serializers.DateTimeField(format=DATE_TIME_FORMAT, read_only=True)
+    updated_at = serializers.DateTimeField(format=DATE_TIME_FORMAT, read_only=True)
 
     owner = UserSerializer(
         read_only=True,

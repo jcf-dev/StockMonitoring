@@ -94,16 +94,3 @@ def scrape_website_task(product_pk):
             ScrapeLog.objects.create(
                 product=product, status="out_stock", email_sent=False
             )
-
-
-@app.task(name="send_email_task")
-def send_email_task(product, email):
-    email_data = {
-        "to_address": [""],
-        "product": "",
-        "product_link": "",
-        "subject": "",
-        "template": "api/email_notification.txt",
-    }
-
-    return _send_email(email_data)

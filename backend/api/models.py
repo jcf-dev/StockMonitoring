@@ -1,4 +1,5 @@
-import datetime
+import zoneinfo
+from functools import lru_cache
 
 from django.contrib.auth import get_user_model
 from django.db import models
@@ -6,6 +7,15 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 UserModel = get_user_model()
+
+
+@lru_cache(maxsize=None)
+def get_timezones():
+    tz = []
+    for t in zoneinfo.available_timezones():
+        tz.append((f"{t}", t))
+    tz.sort(key=lambda i: i[1], reverse=False)
+    return tz
 
 
 class ProductLinks(models.Model):
@@ -54,14 +64,8 @@ class ProductLinks(models.Model):
 
 class ScrapeSchedule(models.Model):
     freq_choices = [
-        ("microseconds", _("Microseconds")),
-        ("seconds", _("Seconds")),
-        ("minute", _("Minute")),
         ("hour", _("Hour")),
         ("day", _("Day")),
-        ("week", _("Week")),
-        ("month", _("Month")),
-        ("year", _("Year")),
     ]
 
     product = models.ForeignKey(
@@ -75,13 +79,21 @@ class ScrapeSchedule(models.Model):
     every = models.IntegerField(_("Every"))
     freq = models.CharField(_("Frequency"), choices=freq_choices, max_length=150)
     datetime_start = models.DateTimeField(_("Datetime Start"), default=timezone.now)
-    sunday = models.BooleanField(_("Sunday"), default=False)
-    monday = models.BooleanField(_("Monday"), default=False)
-    tuesday = models.BooleanField(_("Tuesday"), default=False)
-    wednesday = models.BooleanField(_("Wednesday"), default=False)
-    thursday = models.BooleanField(_("Thursday"), default=False)
-    friday = models.BooleanField(_("Friday"), default=False)
-    saturday = models.BooleanField(_("Saturday"), default=False)
+    timezone = models.CharField(
+        _("Timezone"),
+        choices=get_timezones(),
+        max_length=150,
+        default="UTC",
+        null=True,
+        blank=True,
+    )
+    # sunday = models.BooleanField(_("Sunday"), default=False)
+    # monday = models.BooleanField(_("Monday"), default=False)
+    # tuesday = models.BooleanField(_("Tuesday"), default=False)
+    # wednesday = models.BooleanField(_("Wednesday"), default=False)
+    # thursday = models.BooleanField(_("Thursday"), default=False)
+    # friday = models.BooleanField(_("Friday"), default=False)
+    # saturday = models.BooleanField(_("Saturday"), default=False)
     is_onetime = models.BooleanField(_("Is Onetime"), default=False)
 
     objects = models.Manager()

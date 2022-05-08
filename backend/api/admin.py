@@ -96,18 +96,20 @@ class ScrapeScheduleAdmin(admin.ModelAdmin):
         "every",
         "freq",
         "datetime_start",
-        "sunday",
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday",
-        "saturday",
+        "timezone",
+        # "sunday",
+        # "monday",
+        # "tuesday",
+        # "wednesday",
+        # "thursday",
+        # "friday",
+        # "saturday",
         "is_onetime",
     )
 
     list_filter = (
         ("freq", admin.EmptyFieldListFilter),
+        ("timezone", admin.EmptyFieldListFilter),
         ("is_onetime", admin.BooleanFieldListFilter),
     )
 
@@ -129,24 +131,25 @@ class ScrapeScheduleAdmin(admin.ModelAdmin):
                     "every",
                     "freq",
                     "datetime_start",
+                    "timezone",
                     "is_onetime",
                 )
             },
         ),
-        (
-            _("Active On"),
-            {
-                "fields": (
-                    "sunday",
-                    "monday",
-                    "tuesday",
-                    "wednesday",
-                    "thursday",
-                    "friday",
-                    "saturday",
-                )
-            },
-        ),
+        # (
+        #     _("Active On"),
+        #     {
+        #         "fields": (
+        #             "sunday",
+        #             "monday",
+        #             "tuesday",
+        #             "wednesday",
+        #             "thursday",
+        #             "friday",
+        #             "saturday",
+        #         )
+        #     },
+        # ),
     )
 
 

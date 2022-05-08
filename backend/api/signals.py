@@ -1,16 +1,10 @@
 import uuid
 
 import tldextract
+from django.contrib.auth import get_user_model
 from django.db.models.signals import post_save, pre_save, post_delete
 from django.dispatch import receiver
-from django.conf import settings
-from django_celery_beat.models import (
-    IntervalSchedule,
-    PeriodicTasks,
-    CrontabSchedule,
-    PERIOD_CHOICES,
-    SINGULAR_PERIODS,
-)
+from allauth.account.models import EmailAddress
 
 from core import celery_app
 from .models import (
@@ -19,6 +13,17 @@ from .models import (
     ScrapeLog,
 )
 from .utils import _delete_file
+
+UserModel = get_user_model()
+
+
+@receiver(post_save, sender=UserModel)
+def create_and_activate_superuser_email(sender, instance, created, **kwargs):
+    if created and instance.is_superuser:
+        allauth_email = EmailAddress(
+            user=instance, email=instance.email, verified=True, primary=True
+        )
+        allauth_email.save()
 
 
 @receiver(pre_save, sender=ProductLinks)
