@@ -99,108 +99,103 @@
       <!--end::Card toolbar-->
     </div>
     <div class="card-body pt-0">
-      <Suspense>
-        <template #fallback>
-          <span>Loading</span>
-        </template>
-        <template #default>
-          <Datatable
-            :table-data="tableData"
-            :table-header="tableHeader"
-            :enable-items-per-page-dropdown="true"
+      <Datatable
+        :table-data="tableData"
+        :table-header="tableHeader"
+        :enable-items-per-page-dropdown="true"
+      >
+        <template v-slot:cell-checkbox="{ row: product_link }">
+          <div
+            class="form-check form-check-sm form-check-custom form-check-solid"
           >
-            <template v-slot:cell-checkbox="{ row: product_link }">
-              <div
-                class="form-check form-check-sm form-check-custom form-check-solid"
-              >
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  :value="product_link.id"
-                  v-model="checkedProductLinks"
-                />
-              </div>
-            </template>
-            <template v-slot:cell-store_link_domain="{ row: product_link }">
-              {{ product_link.store_link_domain }}
-            </template>
-            <template v-slot:cell-product_name="{ row: product_link }">
-              {{ product_link.product_name }}
-            </template>
-            <template v-slot:cell-store_link="{ row: product_link }">
-              <a
-                :href="product_link.store_link"
-                class="text-gray-600 text-hover-primary mb-1"
-                target="_blank"
-              >
-                {{ product_link.store_link }}
-              </a>
-            </template>
-            <template v-slot:cell-size="{ row: product_link }">
-              {{ product_link.size }}
-            </template>
-            <template v-slot:cell-color="{ row: product_link }">
-              {{ product_link.color }}
-            </template>
-            <template v-slot:cell-sku="{ row: product_link }">
-              {{ product_link.sku }}
-            </template>
-            <template v-slot:cell-is_active="{ row: product_link }">
-              <div
-                class="form-check form-check-sm form-check-custom form-check-solid"
-              >
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  :value="product_link.is_active"
-                  :checked="product_link.is_active"
-                />
-              </div>
-            </template>
-            <template v-slot:cell-updated_at="{ row: product_link }">
-              {{ product_link.updated_at }}
-            </template>
-            <template v-slot:cell-actions="{ row: product_link }">
-              <a
-                href="#"
-                class="btn btn-sm btn-light btn-active-light-primary"
-                data-kt-menu-trigger="click"
-                data-kt-menu-placement="bottom-end"
-                data-kt-menu-flip="top-end"
-                >Actions
-                <span class="svg-icon svg-icon-5 m-0">
-                  <inline-svg src="media/icons/duotune/arrows/arr072.svg" />
-                </span>
-              </a>
-              <!--begin::Menu-->
-              <div
-                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-bold fs-7 w-125px py-4"
-                data-kt-menu="true"
-              >
-                <!--begin::Menu item-->
-                <div class="menu-item px-3">
-                  <router-link
-                    to="/apps/customers/customer-details"
-                    class="menu-link px-3"
-                    >View</router-link
-                  >
-                </div>
-                <!--end::Menu item-->
-                <!--begin::Menu item-->
-                <div class="menu-item px-3">
-                  <a
-                    @click="deleteProductLink(product_link.id)"
-                    class="menu-link px-3"
-                    >Delete</a
-                  >
-                </div>
-                <!--end::Menu item-->
-              </div>
-              <!--end::Menu-->
-            </template>
-          </Datatable>
+            <input
+              class="form-check-input"
+              type="checkbox"
+              :value="product_link.id"
+              v-model="checkedProductLinks"
+            />
+          </div>
         </template>
-      </Suspense>
+        <template v-slot:cell-store_link_domain="{ row: product_link }">
+          {{ product_link.store_link_domain }}
+        </template>
+        <template v-slot:cell-product_name="{ row: product_link }">
+          {{ product_link.product_name }}
+        </template>
+        <template v-slot:cell-store_link="{ row: product_link }">
+          <div class="table-overflow">
+            <a
+              :href="product_link.store_link"
+              class="text-gray-600 text-hover-primary mb-1"
+              target="_blank"
+            >
+              {{ product_link.store_link }}
+            </a>
+          </div>
+        </template>
+        <template v-slot:cell-size="{ row: product_link }">
+          {{ product_link.size }}
+        </template>
+        <template v-slot:cell-color="{ row: product_link }">
+          {{ product_link.color }}
+        </template>
+        <template v-slot:cell-sku="{ row: product_link }">
+          {{ product_link.sku }}
+        </template>
+        <template v-slot:cell-is_active="{ row: product_link }">
+          <div
+            class="form-check form-check-sm form-check-custom form-check-solid"
+          >
+            <input
+              class="form-check-input"
+              type="checkbox"
+              :value="product_link.is_active"
+              :checked="product_link.is_active"
+            />
+          </div>
+        </template>
+        <template v-slot:cell-updated_at="{ row: product_link }">
+          {{ product_link.updated_at }}
+        </template>
+        <template v-slot:cell-actions="{ row: product_link }">
+          <a
+            href="#"
+            class="btn btn-sm btn-light btn-active-light-primary"
+            data-kt-menu-trigger="click"
+            data-kt-menu-placement="bottom-end"
+            data-kt-menu-flip="top-end"
+            >Actions
+            <span class="svg-icon svg-icon-5 m-0">
+              <inline-svg src="media/icons/duotune/arrows/arr072.svg" />
+            </span>
+          </a>
+          <!--begin::Menu-->
+          <div
+            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-bold fs-7 w-125px py-4"
+            data-kt-menu="true"
+          >
+            <!--begin::Menu item-->
+            <div class="menu-item px-3">
+              <router-link
+                to="/apps/customers/customer-details"
+                class="menu-link px-3"
+                >View</router-link
+              >
+            </div>
+            <!--end::Menu item-->
+            <!--begin::Menu item-->
+            <div class="menu-item px-3">
+              <a
+                @click="deleteProductLink(product_link.id)"
+                class="menu-link px-3"
+                >Delete</a
+              >
+            </div>
+            <!--end::Menu item-->
+          </div>
+          <!--end::Menu-->
+        </template>
+      </Datatable>
     </div>
   </div>
   <ExportCustomerModal></ExportCustomerModal>
@@ -208,9 +203,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted, ref } from "vue";
+import { defineComponent, ref } from "vue";
 import { getModule } from "vuex-module-decorators";
-import { Actions, Mutations } from "@/store/enums/StoreEnums";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 import ExportCustomerModal from "@/components/modals/forms/ExportCustomerModal.vue";
 import AddCustomerModal from "@/components/modals/forms/AddProductLinkModal.vue";
@@ -278,20 +272,11 @@ export default defineComponent({
       },
     ]);
     const productLinkModule = getModule(ProductLinkModule);
-    productLinkModule[Actions.LIST_PRODUCT_LINK]();
     const tableData = ref<Array<IProductLink>>(
       productLinkModule.getProductLinkList
     );
-    const initProductLink = ref<Array<IProductLink>>([]);
 
-    onMounted(() => {
-      setCurrentPageBreadcrumbs("Product Links", ["Apps"]);
-      initProductLink.value.splice(
-        0,
-        tableData.value.length,
-        ...tableData.value
-      );
-    });
+    setCurrentPageBreadcrumbs("Product Links", ["Apps"]);
 
     const deleteFewProductLinks = () => {
       checkedProductLinks.value.forEach((item) => {
@@ -310,11 +295,6 @@ export default defineComponent({
 
     const search = ref<string>("");
     const searchItems = () => {
-      tableData.value.splice(
-        0,
-        tableData.value.length,
-        ...initProductLink.value
-      );
       if (search.value !== "") {
         let results: Array<IProductLink> = [];
         for (let j = 0; j < tableData.value.length; j++) {
@@ -349,3 +329,12 @@ export default defineComponent({
   },
 });
 </script>
+
+<style>
+.table-overflow {
+  width: 250px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+</style>

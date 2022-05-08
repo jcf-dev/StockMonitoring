@@ -2,6 +2,8 @@ import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
 import store from "@/store";
 import { Actions, Mutations } from "@/store/enums/StoreEnums";
 import JwtService from "@/core/services/JwtService";
+import ProductLinkModule from "@/store/modules/ProductLinkModule";
+import { getModule } from "vuex-module-decorators";
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -63,11 +65,15 @@ const router = createRouter({
   routes,
 });
 
-router.beforeEach(() => {
+router.beforeEach(async () => {
   // reset config to initial state
   store.commit(Mutations.RESET_LAYOUT_CONFIG);
+
   const access_token = JwtService.getToken("access");
-  store.dispatch(Actions.VERIFY_AUTH, { token: access_token });
+  await store.dispatch(Actions.VERIFY_AUTH, { token: access_token });
+
+  const productLinkModule = getModule(ProductLinkModule);
+  await productLinkModule[Actions.LIST_PRODUCT_LINK]();
   // Scroll page to top on every route change
   setTimeout(() => {
     window.scrollTo(0, 0);

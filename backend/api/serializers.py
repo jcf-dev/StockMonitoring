@@ -12,8 +12,12 @@ from .models import (
 
 UserModel = get_user_model()
 
+DATE_TIME_FORMAT = "%Y-%m-%d %I:%M %p"
+
 
 class ScrapeScheduleSerializer(serializers.ModelSerializer):
+    datetime_start = serializers.DateTimeField(format=DATE_TIME_FORMAT)
+
     class Meta:
         model = ScrapeSchedule
         fields = [
@@ -35,6 +39,8 @@ class ScrapeScheduleSerializer(serializers.ModelSerializer):
 
 
 class ScrapeLogSerializer(serializers.ModelSerializer):
+    timestamp = serializers.DateTimeField(format=DATE_TIME_FORMAT)
+
     class Meta:
         model = ScrapeLog
         fields = ["id", "product", "name", "status", "email_sent", "timestamp"]
@@ -45,6 +51,8 @@ class ScrapeLogSerializer(serializers.ModelSerializer):
 
 
 class PriceHistorySerializer(serializers.ModelSerializer):
+    timestamp = serializers.DateTimeField(format=DATE_TIME_FORMAT)
+
     class Meta:
         model = PriceHistory
         fields = ["id", "product", "currency", "price", "is_current", "timestamp"]
@@ -98,6 +106,8 @@ class ProductLinksSerializer(serializers.ModelSerializer):
     #     read_only=True,
     #     source='product_price',
     # )
+    created_at = serializers.DateTimeField(format=DATE_TIME_FORMAT)
+    updated_at = serializers.DateTimeField(format=DATE_TIME_FORMAT)
 
     owner = UserSerializer(
         read_only=True,

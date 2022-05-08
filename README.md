@@ -3,31 +3,31 @@
 1. Build the Docker containers (you will need Docker & Docker Compose installed and running)
 
 ```
-docker-compose up -d --build
+docker compose up -d --build
 ```
 
 2. Update Django database migration scripts using this command:
 
 ```
-docker-compose exec app python3 manage.py makemigrations
+docker compose exec app python3 manage.py makemigrations
 ```
 
 3. Migrate the Django database using this command:
 
 ```
-docker-compose exec app python3 manage.py migrate 
+docker compose exec app python3 manage.py migrate 
 ```
 
 4. Collect Django Static files using this command:
 
 ```
-docker-compose exec app python3 manage.py collectstatic
+docker compose exec app python3 manage.py collectstatic
 ```
 
 5. Create a superuser:
 
 ```
-docker-compose exec app python3 manage.py createsuperuser
+docker compose exec app python3 manage.py createsuperuser
 ```
 ---
 Project Links: 
@@ -42,7 +42,7 @@ Project Links:
 Note: To restart a container type this command:
 
 ```
-docker-compose restart <container_name>
+docker compose restart <container_name>
 ```
 
 Ref: https://docs.docker.com/compose/reference/restart/

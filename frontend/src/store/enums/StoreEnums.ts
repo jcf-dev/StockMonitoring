@@ -35,6 +35,7 @@ enum Mutations {
   LOAD_PRODUCT_LINK = "loadProductLink",
   LOAD_PRODUCT_LINK_LIST = "loadProductLink",
   REMOVE_PRODUCT_LINK = "removeProductLink",
+  SET_LOADING = "setLoading",
 }
 
 export { Actions, Mutations };
