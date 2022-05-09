@@ -19,7 +19,7 @@ click-repl==0.2.0
 colorama==0.4.4
 coreapi==2.3.3
 coreschema==0.0.4
-cryptography==37.0.1
+cryptography==37.0.2
 defusedxml==0.7.1
 Deprecated==1.2.13
 dj-rest-auth==2.2.4
