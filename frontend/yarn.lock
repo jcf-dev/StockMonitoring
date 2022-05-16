@@ -296,10 +296,10 @@
     "@fullcalendar/daygrid" "~5.11.0"
     tslib "^2.1.0"
 
-"@fullcalendar/vue3@^5.9.0":
-  version "5.11.0"
-  resolved "https://registry.yarnpkg.com/@fullcalendar/vue3/-/vue3-5.11.0.tgz#51b737e91aadab53a03162a8ade9f017429ba1cf"
-  integrity sha512-vqRJRItEdIdtO+6B3/jNppF9dU1zkZVuEL+YiXmuqH3bwqrOH0xK5ALm7YfPJvZJq9TnrVI2HPaVl9D49Mxr7g==
+"@fullcalendar/vue3@^5.11.1":
+  version "5.11.1"
+  resolved "https://registry.yarnpkg.com/@fullcalendar/vue3/-/vue3-5.11.1.tgz#b1e9ad04bcd214f4de137d0358873d1feee9c34e"
+  integrity sha512-cTWQvPcrRGNWDc9INmh37v7Oyw6Y0TgpcRCrSkaaDNjVC9pROqiDZjNnCSJIcC6FhCaEWQTX8BCGXxLXA8/qLw==
   dependencies:
     "@fullcalendar/core" "~5.11.0"
     tslib "^2.1.0"
