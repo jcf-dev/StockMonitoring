@@ -1044,10 +1044,10 @@
   resolved "https://registry.yarnpkg.com/@vue/web-component-wrapper/-/web-component-wrapper-1.3.0.tgz#b6b40a7625429d2bd7c2281ddba601ed05dc7f1a"
   integrity sha512-Iu8Tbg3f+emIIMmI2ycSI8QcEuAUgPTgHwesDU1eKMLE4YC/c/sFbGc70QgMq31ijRftV0R7vCm9co6rldCeOA==
 
-"@vueform/multiselect@^2.3.3":
-  version "2.3.3"
-  resolved "https://registry.yarnpkg.com/@vueform/multiselect/-/multiselect-2.3.3.tgz#13c0acadf04e798d65ccfff6e38d518c382ef1d8"
-  integrity sha512-CLhtUZJwRGLyPqcgwuRrODOjT3Yqu6KNs5vV1O12kNOR/8c8ecX5vJyTcD0Mv1SJvnrslZgENmvYRRPpb5Cnjg==
+"@vueform/multiselect@^2.3.4":
+  version "2.3.4"
+  resolved "https://registry.yarnpkg.com/@vueform/multiselect/-/multiselect-2.3.4.tgz#13c689e864357e2a50f25eb344a5aabcc6e14fa4"
+  integrity sha512-trlY2muCOx2mp1f9n3qHLiebz8gtNWr59KvjnhkcpazBl/4tZRVr6U+sG3wICisSRj89ILUVjyp9tOdOAGsBvA==
 
 "@vueuse/core@^8.2.6":
   version "8.3.1"
